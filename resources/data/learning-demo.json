@@ -1,0 +1,346 @@
+{
+  "levels": [
+    {
+      "position": 1,
+      "min_score": 0,
+      "translations": {
+        "ar": {
+          "title": "1 · أساسيات الفرنسية",
+          "body": "تدريب متدرج في الفرنسية. محتوى تجريبي يحتاج مراجعة واعتماد سارة."
+        },
+        "en": {
+          "title": "1 · French foundations",
+          "body": "Progressive French practice. Sample content awaiting Sara’s approval."
+        },
+        "fr": {
+          "title": "1 · Les bases du français",
+          "body": "Pratique progressive du français. Exemple à valider par Sara."
+        },
+        "es": {
+          "title": "1 · Fundamentos del francés",
+          "body": "Práctica progresiva de francés. Contenido de muestra pendiente de aprobación."
+        }
+      }
+    },
+    {
+      "position": 2,
+      "min_score": 17,
+      "translations": {
+        "ar": {
+          "title": "2 · بناء القواعد",
+          "body": "تدريب متدرج في الفرنسية. محتوى تجريبي يحتاج مراجعة واعتماد سارة."
+        },
+        "en": {
+          "title": "2 · Grammar foundation",
+          "body": "Progressive French practice. Sample content awaiting Sara’s approval."
+        },
+        "fr": {
+          "title": "2 · Construire la grammaire",
+          "body": "Pratique progressive du français. Exemple à valider par Sara."
+        },
+        "es": {
+          "title": "2 · Bases de gramática",
+          "body": "Práctica progresiva de francés. Contenido de muestra pendiente de aprobación."
+        }
+      }
+    },
+    {
+      "position": 3,
+      "min_score": 34,
+      "translations": {
+        "ar": {
+          "title": "3 · التواصل اليومي",
+          "body": "تدريب متدرج في الفرنسية. محتوى تجريبي يحتاج مراجعة واعتماد سارة."
+        },
+        "en": {
+          "title": "3 · Everyday communication",
+          "body": "Progressive French practice. Sample content awaiting Sara’s approval."
+        },
+        "fr": {
+          "title": "3 · Communication quotidienne",
+          "body": "Pratique progressive du français. Exemple à valider par Sara."
+        },
+        "es": {
+          "title": "3 · Comunicación cotidiana",
+          "body": "Práctica progresiva de francés. Contenido de muestra pendiente de aprobación."
+        }
+      }
+    },
+    {
+      "position": 4,
+      "min_score": 51,
+      "translations": {
+        "ar": {
+          "title": "4 · تطوير التعبير",
+          "body": "تدريب متدرج في الفرنسية. محتوى تجريبي يحتاج مراجعة واعتماد سارة."
+        },
+        "en": {
+          "title": "4 · Developing expression",
+          "body": "Progressive French practice. Sample content awaiting Sara’s approval."
+        },
+        "fr": {
+          "title": "4 · Développer son expression",
+          "body": "Pratique progressive du français. Exemple à valider par Sara."
+        },
+        "es": {
+          "title": "4 · Desarrollar la expresión",
+          "body": "Práctica progresiva de francés. Contenido de muestra pendiente de aprobación."
+        }
+      }
+    },
+    {
+      "position": 5,
+      "min_score": 68,
+      "translations": {
+        "ar": {
+          "title": "5 · التحضير المتقدم",
+          "body": "تدريب متدرج في الفرنسية. محتوى تجريبي يحتاج مراجعة واعتماد سارة."
+        },
+        "en": {
+          "title": "5 · Advanced preparation",
+          "body": "Progressive French practice. Sample content awaiting Sara’s approval."
+        },
+        "fr": {
+          "title": "5 · Préparation avancée",
+          "body": "Pratique progressive du français. Exemple à valider par Sara."
+        },
+        "es": {
+          "title": "5 · Preparación avanzada",
+          "body": "Práctica progresiva de francés. Contenido de muestra pendiente de aprobación."
+        }
+      }
+    },
+    {
+      "position": 6,
+      "min_score": 84,
+      "translations": {
+        "ar": {
+          "title": "6 · الإتقان والمراجعة",
+          "body": "تدريب متدرج في الفرنسية. محتوى تجريبي يحتاج مراجعة واعتماد سارة."
+        },
+        "en": {
+          "title": "6 · Refining and reviewing",
+          "body": "Progressive French practice. Sample content awaiting Sara’s approval."
+        },
+        "fr": {
+          "title": "6 · Perfectionnement et révision",
+          "body": "Pratique progressive du français. Exemple à valider par Sara."
+        },
+        "es": {
+          "title": "6 · Perfeccionamiento y repaso",
+          "body": "Práctica progresiva de francés. Contenido de muestra pendiente de aprobación."
+        }
+      }
+    }
+  ],
+  "questions": [
+    [
+      "Je ___ étudiant.",
+      [
+        "suis",
+        "es",
+        "est",
+        "sommes"
+      ],
+      "A"
+    ],
+    [
+      "Nous ___ français.",
+      [
+        "parlez",
+        "parlons",
+        "parle",
+        "parlent"
+      ],
+      "B"
+    ],
+    [
+      "Elle habite ___ Canada.",
+      [
+        "à",
+        "en",
+        "au",
+        "aux"
+      ],
+      "C"
+    ],
+    [
+      "Hier, il ___ au cinéma.",
+      [
+        "va",
+        "ira",
+        "allait demain",
+        "est allé"
+      ],
+      "D"
+    ],
+    [
+      "Si tu étudies, tu ___.",
+      [
+        "réussiras",
+        "réussissais",
+        "réussir",
+        "réussit"
+      ],
+      "A"
+    ],
+    [
+      "Il faut que nous ___ prêts.",
+      [
+        "sommes",
+        "soyons",
+        "êtes",
+        "serons"
+      ],
+      "B"
+    ],
+    [
+      "Je cherche le livre ___ tu as parlé.",
+      [
+        "que",
+        "qui",
+        "dont",
+        "où"
+      ],
+      "C"
+    ],
+    [
+      "Bien qu’il ___ fatigué, il travaille.",
+      [
+        "est",
+        "sera",
+        "était",
+        "soit"
+      ],
+      "D"
+    ],
+    [
+      "Elle parle plus lentement ___ moi.",
+      [
+        "que",
+        "comme",
+        "de",
+        "à"
+      ],
+      "A"
+    ],
+    [
+      "Si j’avais su, je ___.",
+      [
+        "viens",
+        "serais venu",
+        "viendrai",
+        "venais"
+      ],
+      "B"
+    ],
+    [
+      "Ce projet mérite ___ étudié.",
+      [
+        "à être",
+        "pour être",
+        "d’être",
+        "en être"
+      ],
+      "C"
+    ],
+    [
+      "Il a réussi ___ ses efforts.",
+      [
+        "malgré",
+        "sans",
+        "contre",
+        "grâce à"
+      ],
+      "D"
+    ]
+  ],
+  "plans": [
+    {
+      "translations": {
+        "ar": {
+          "title": "البداية",
+          "body": "تجربة لمدة ٣٠ يومًا تشمل المستويات ١ إلى ٣."
+        },
+        "en": {
+          "title": "Start",
+          "body": "30-day sample plan including levels 1–3."
+        },
+        "fr": {
+          "title": "Découverte",
+          "body": "Formule exemple de 30 jours, niveaux 1 à 3."
+        },
+        "es": {
+          "title": "Inicio",
+          "body": "Plan de muestra de 30 días con los niveles 1 a 3."
+        }
+      },
+      "price_minor": 2900,
+      "duration_days": 30,
+      "levels": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "translations": {
+        "ar": {
+          "title": "التقدم",
+          "body": "تجربة لمدة ٩٠ يومًا تشمل المستويات ١ إلى ٥."
+        },
+        "en": {
+          "title": "Progress",
+          "body": "90-day sample plan including levels 1–5."
+        },
+        "fr": {
+          "title": "Progression",
+          "body": "Formule exemple de 90 jours, niveaux 1 à 5."
+        },
+        "es": {
+          "title": "Progreso",
+          "body": "Plan de muestra de 90 días con los niveles 1 a 5."
+        }
+      },
+      "price_minor": 6900,
+      "duration_days": 90,
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "translations": {
+        "ar": {
+          "title": "المسار الكامل",
+          "body": "تجربة لمدة ٩٠ يومًا تشمل المستويات الستة."
+        },
+        "en": {
+          "title": "Complete path",
+          "body": "90-day sample plan including all six levels."
+        },
+        "fr": {
+          "title": "Parcours complet",
+          "body": "Formule exemple de 90 jours, les six niveaux."
+        },
+        "es": {
+          "title": "Ruta completa",
+          "body": "Plan de muestra de 90 días con los seis niveles."
+        }
+      },
+      "price_minor": 9900,
+      "duration_days": 90,
+      "levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}

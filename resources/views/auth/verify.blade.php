@@ -1,0 +1,2 @@
+@extends('portal')
+@section('content')<section class="panel verify-panel">@include('components.icon',['name'=>'mail'])<h1>{{ __('academy.verify_title') }}</h1><p>{{ __('academy.verify_body') }}</p>@unless(config('academy.email_enabled'))<div class="flash warning">{{ __('academy.mail_held') }}</div>@endunless<form method="post" action="{{ $site->url('account/verify') }}">@csrf<button type="submit" class="button">{{ __('academy.resend') }}</button></form></section>@endsection

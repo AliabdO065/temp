@@ -1,0 +1,3 @@
+@extends('portal')
+@section('title',__('academy.messages'))
+@section('content')<div class="page-heading"><h1>{{ __('academy.messages') }}</h1></div><section class="panel">@forelse($messages as $m)<article class="message-row"><div><h2>{{ $m->subject }}</h2><p class="muted">{{ $m->name }} · <span dir="ltr">{{ $m->email }}</span> · {{ $m->created_at }}</p><p class="message-body">{{ $m->message }}</p></div><form method="post" action="{{ $site->url('admin/messages/'.$m->id) }}" data-confirm>@csrf @method('DELETE')<button class="text-button danger">{{ __('academy.delete') }}</button></form></article>@empty<div class="empty-state"><p>{{ __('academy.empty') }}</p></div>@endforelse<div class="pagination">{{ $messages->links() }}</div></section>@endsection

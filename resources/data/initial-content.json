@@ -1,0 +1,890 @@
+{
+  "contents": [
+    {
+      "kind": "course",
+      "slug": "tcf-canada-complet",
+      "skill": "all",
+      "translations": {
+        "fr": {
+          "title": "Préparation complète TCF Canada",
+          "excerpt": "Travaillez les quatre compétences avec un parcours personnalisé.",
+          "body": "Travaillez les quatre compétences avec un parcours personnalisé. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "التحضير الشامل لـ TCF Canada",
+          "excerpt": "طوّر المهارات الأربع بمسار يناسب احتياجاتك.",
+          "body": "طوّر المهارات الأربع بمسار يناسب احتياجاتك. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "Complete TCF Canada preparation",
+          "excerpt": "Work on all four skills through a personalized path.",
+          "body": "Work on all four skills through a personalized path. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Preparación completa TCF Canada",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "course",
+      "slug": "expression-orale",
+      "skill": "speaking",
+      "translations": {
+        "fr": {
+          "title": "Expression orale",
+          "excerpt": "Structurez vos réponses et entraînez votre aisance à l’oral.",
+          "body": "Structurez vos réponses et entraînez votre aisance à l’oral. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "التعبير الشفهي",
+          "excerpt": "رتب إجاباتك ودرّب طلاقتك في المحادثة.",
+          "body": "رتب إجاباتك ودرّب طلاقتك في المحادثة. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "Speaking preparation",
+          "excerpt": "Structure your answers and practise speaking with confidence.",
+          "body": "Structure your answers and practise speaking with confidence. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Preparación de expresión oral",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 1,
+      "details": {}
+    },
+    {
+      "kind": "course",
+      "slug": "expression-ecrite",
+      "skill": "writing",
+      "translations": {
+        "fr": {
+          "title": "Expression écrite",
+          "excerpt": "Progressez dans la rédaction avec des corrections personnalisées.",
+          "body": "Progressez dans la rédaction avec des corrections personnalisées. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "التعبير الكتابي",
+          "excerpt": "طوّر كتابتك من خلال التصحيح الشخصي.",
+          "body": "طوّر كتابتك من خلال التصحيح الشخصي. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "Writing preparation",
+          "excerpt": "Improve your writing with personalized corrections.",
+          "body": "Improve your writing with personalized corrections. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Preparación de expresión escrita",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 2,
+      "details": {}
+    },
+    {
+      "kind": "course",
+      "slug": "comprehension",
+      "skill": "listening",
+      "translations": {
+        "fr": {
+          "title": "Compréhension orale & écrite",
+          "excerpt": "Développez des stratégies de compréhension et de repérage.",
+          "body": "Développez des stratégies de compréhension et de repérage. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "الفهم الشفهي والكتابي",
+          "excerpt": "طوّر أساليب الفهم وتحديد المعلومات المهمة.",
+          "body": "طوّر أساليب الفهم وتحديد المعلومات المهمة. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "Listening & reading preparation",
+          "excerpt": "Build comprehension and information-finding strategies.",
+          "body": "Build comprehension and information-finding strategies. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Preparación de comprensión oral y escrita",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 3,
+      "details": {}
+    },
+    {
+      "kind": "course",
+      "slug": "coaching-individuel",
+      "skill": "all",
+      "translations": {
+        "fr": {
+          "title": "Coaching individuel de français",
+          "excerpt": "Un accompagnement centré sur vos besoins linguistiques.",
+          "body": "Un accompagnement centré sur vos besoins linguistiques. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "تدريب فرنسي فردي",
+          "excerpt": "متابعة تركز على احتياجاتك اللغوية.",
+          "body": "متابعة تركز على احتياجاتك اللغوية. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "Individual French coaching",
+          "excerpt": "Guidance focused on your language needs.",
+          "body": "Guidance focused on your language needs. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Orientación individual de francés",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 4,
+      "details": {}
+    },
+    {
+      "kind": "course",
+      "slug": "simulation-preparation",
+      "skill": "all",
+      "translations": {
+        "fr": {
+          "title": "Simulation & préparation",
+          "excerpt": "Une pratique guidée avec retour de l’enseignante, sans moteur automatisé.",
+          "body": "Une pratique guidée avec retour de l’enseignante, sans moteur automatisé. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "المحاكاة والتحضير",
+          "excerpt": "تدريب موجه مع ملاحظات المعلمة، دون تصحيح آلي.",
+          "body": "تدريب موجه مع ملاحظات المعلمة، دون تصحيح آلي. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "Simulation & preparation",
+          "excerpt": "Guided practice with instructor feedback, without automated grading.",
+          "body": "Guided practice with instructor feedback, without automated grading. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Simulación y preparación",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 5,
+      "details": {}
+    },
+    {
+      "kind": "course",
+      "slug": "francais-general",
+      "skill": "all",
+      "translations": {
+        "fr": {
+          "title": "Cours de français général",
+          "excerpt": "Renforcez les bases et utilisez le français dans des situations concrètes.",
+          "body": "Renforcez les bases et utilisez le français dans des situations concrètes. Le niveau, le contenu précis, la durée et les modalités seront définis avec Sara avant inscription.",
+          "objectives": "Pratiquer régulièrement\nIdentifier les points à travailler\nRecevoir un retour personnalisé",
+          "syllabus": "Échange sur vos objectifs\nPratique adaptée à votre niveau\nCorrection et conseils de travail",
+          "audience": "Apprenants de français et candidats au TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "ar": {
+          "title": "دروس اللغة الفرنسية العامة",
+          "excerpt": "طوّر أساسياتك واستخدم الفرنسية في مواقف عملية.",
+          "body": "طوّر أساسياتك واستخدم الفرنسية في مواقف عملية. يُحدد المستوى والمحتوى التفصيلي والمدة والترتيبات مع سارة قبل التسجيل.",
+          "objectives": "التدريب بانتظام\nتحديد نقاط التحسين\nالحصول على ملاحظات شخصية",
+          "syllabus": "مناقشة الأهداف\nتدريب يناسب مستواك\nتصحيح ونصائح للمذاكرة",
+          "audience": "متعلمو اللغة الفرنسية والمتقدمون لاختبار TCF Canada.",
+          "level": "",
+          "duration": ""
+        },
+        "en": {
+          "title": "General French lessons",
+          "excerpt": "Build your foundations and use French in everyday situations.",
+          "body": "Build your foundations and use French in everyday situations. Level, detailed content, duration and arrangements will be agreed with Sara before enrollment.",
+          "objectives": "Practise regularly\nIdentify areas to improve\nReceive personalized feedback",
+          "syllabus": "Discuss your goals\nPractice suited to your level\nCorrections and study guidance",
+          "audience": "French learners and TCF Canada candidates.",
+          "level": "",
+          "duration": ""
+        },
+        "es": {
+          "title": "Clases de francés general",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 6,
+      "details": {}
+    },
+    {
+      "kind": "package",
+      "slug": "individual",
+      "translations": {
+        "fr": {
+          "title": "Cours individuel",
+          "excerpt": "Un accompagnement à définir ensemble, selon vos priorités.",
+          "body": "Nombre de séances, durée et validité : à confirmer avec Sara."
+        },
+        "ar": {
+          "title": "حصة فردية",
+          "excerpt": "متابعة يتم الاتفاق عليها حسب أولوياتك.",
+          "body": "عدد الحصص والمدة والصلاحية: تُؤكد مع سارة."
+        },
+        "en": {
+          "title": "Individual lesson",
+          "excerpt": "Guidance to be agreed together based on your priorities.",
+          "body": "Lesson count, duration and validity: to be confirmed with Sara."
+        },
+        "es": {
+          "title": "Clase individual",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "package",
+      "slug": "essential",
+      "translations": {
+        "fr": {
+          "title": "Préparation essentielle",
+          "excerpt": "Un accompagnement à définir ensemble, selon vos priorités.",
+          "body": "Nombre de séances, durée et validité : à confirmer avec Sara."
+        },
+        "ar": {
+          "title": "التحضير الأساسي",
+          "excerpt": "متابعة يتم الاتفاق عليها حسب أولوياتك.",
+          "body": "عدد الحصص والمدة والصلاحية: تُؤكد مع سارة."
+        },
+        "en": {
+          "title": "Essential preparation",
+          "excerpt": "Guidance to be agreed together based on your priorities.",
+          "body": "Lesson count, duration and validity: to be confirmed with Sara."
+        },
+        "es": {
+          "title": "Preparación esencial",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 1,
+      "details": {}
+    },
+    {
+      "kind": "package",
+      "slug": "complete",
+      "translations": {
+        "fr": {
+          "title": "Préparation complète TCF",
+          "excerpt": "Un accompagnement à définir ensemble, selon vos priorités.",
+          "body": "Nombre de séances, durée et validité : à confirmer avec Sara."
+        },
+        "ar": {
+          "title": "التحضير الشامل لـ TCF",
+          "excerpt": "متابعة يتم الاتفاق عليها حسب أولوياتك.",
+          "body": "عدد الحصص والمدة والصلاحية: تُؤكد مع سارة."
+        },
+        "en": {
+          "title": "Complete TCF preparation",
+          "excerpt": "Guidance to be agreed together based on your priorities.",
+          "body": "Lesson count, duration and validity: to be confirmed with Sara."
+        },
+        "es": {
+          "title": "Preparación completa TCF",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 2,
+      "details": {}
+    },
+    {
+      "kind": "package",
+      "slug": "intensive",
+      "translations": {
+        "fr": {
+          "title": "Coaching intensif",
+          "excerpt": "Un accompagnement à définir ensemble, selon vos priorités.",
+          "body": "Nombre de séances, durée et validité : à confirmer avec Sara."
+        },
+        "ar": {
+          "title": "تدريب مكثف",
+          "excerpt": "متابعة يتم الاتفاق عليها حسب أولوياتك.",
+          "body": "عدد الحصص والمدة والصلاحية: تُؤكد مع سارة."
+        },
+        "en": {
+          "title": "Intensive coaching",
+          "excerpt": "Guidance to be agreed together based on your priorities.",
+          "body": "Lesson count, duration and validity: to be confirmed with Sara."
+        },
+        "es": {
+          "title": "Orientación intensiva",
+          "excerpt": "Práctica de francés organizada y orientación personal según tus objetivos.",
+          "body": "Trabaja tus competencias con clases y práctica adaptadas a tu nivel. El contenido, la duración y las condiciones se acuerdan con Sara antes de la inscripción.",
+          "objectives": "Practicar con regularidad\nIdentificar áreas de mejora\nRecibir comentarios individuales",
+          "syllabus": "Definir tus objetivos\nPracticar según tu nivel\nRevisar correcciones y recomendaciones",
+          "audience": "Estudiantes de francés y candidatos al TCF Canada.",
+          "level": "",
+          "duration": ""
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 3,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-1",
+      "translations": {
+        "fr": {
+          "title": "Qu’est-ce que le TCF Canada ?",
+          "body": "Un test qui évalue quatre compétences en français. Les conditions officielles sont publiées par France Éducation international."
+        },
+        "ar": {
+          "title": "ما هو TCF Canada؟",
+          "body": "اختبار يقيس أربع مهارات في الفرنسية. تُنشر التفاصيل الرسمية لدى France Éducation international."
+        },
+        "en": {
+          "title": "What is TCF Canada?",
+          "body": "A test assessing four French language skills. Official information is published by France Éducation international."
+        },
+        "es": {
+          "title": "¿Qué es el TCF Canada?",
+          "body": "El TCF Canada es una prueba de francés administrada por France Éducation international. Consulta los requisitos vigentes en su web oficial."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-2",
+      "translations": {
+        "fr": {
+          "title": "À qui s’adressent les cours ?",
+          "body": "Aux apprenants de français et aux candidats préparant le TCF Canada. Le parcours est défini selon votre niveau."
+        },
+        "ar": {
+          "title": "لمن هذه الدروس؟",
+          "body": "لمتعلمي الفرنسية والمتقدمين لـ TCF Canada. يُحدد المسار وفق مستواك."
+        },
+        "en": {
+          "title": "Who are the courses for?",
+          "body": "French learners and TCF Canada candidates. Your path is agreed according to your level."
+        },
+        "es": {
+          "title": "¿A quién se dirigen los cursos?",
+          "body": "Los cursos están dirigidos a estudiantes de francés y candidatos al TCF Canada."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 1,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-3",
+      "translations": {
+        "fr": {
+          "title": "Les cours sont-ils individuels et en ligne ?",
+          "body": "Oui. L’accompagnement est proposé sous forme de séances individuelles en ligne."
+        },
+        "ar": {
+          "title": "هل الدروس فردية وعبر الإنترنت؟",
+          "body": "نعم، المتابعة تكون في حصص فردية عبر الإنترنت."
+        },
+        "en": {
+          "title": "Are lessons individual and online?",
+          "body": "Yes. Guidance is offered through individual online lessons."
+        },
+        "es": {
+          "title": "¿Las clases son individuales y en línea?",
+          "body": "Sí. Las clases individuales se realizan en línea y los detalles se acuerdan con Sara."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 2,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-4",
+      "translations": {
+        "fr": {
+          "title": "Comment réserver et payer ?",
+          "body": "Échangez avec Sara ou utilisez les créneaux ouverts dans votre espace. Le paiement PayPal apparaît uniquement lorsqu’un tarif est approuvé et le service configuré."
+        },
+        "ar": {
+          "title": "كيف أحجز وأدفع؟",
+          "body": "تواصل مع سارة أو استخدم المواعيد المتاحة في حسابك. يظهر دفع PayPal فقط بعد اعتماد السعر وضبط الخدمة."
+        },
+        "en": {
+          "title": "How can I book and pay?",
+          "body": "Contact Sara or use the available slots in your account. PayPal is offered only when pricing is approved and the service configured."
+        },
+        "es": {
+          "title": "¿Cómo puedo reservar y pagar?",
+          "body": "Crea tu cuenta, elige un horario y espera la confirmación. Las suscripciones pueden activarse tras revisar un comprobante de transferencia."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 3,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-5",
+      "translations": {
+        "fr": {
+          "title": "Puis-je contacter Sara directement ?",
+          "body": "Oui, via WhatsApp ou le formulaire de contact."
+        },
+        "ar": {
+          "title": "هل يمكن التواصل مع سارة مباشرة؟",
+          "body": "نعم، عبر واتساب أو نموذج التواصل."
+        },
+        "en": {
+          "title": "Can I contact Sara directly?",
+          "body": "Yes, via WhatsApp or the contact form."
+        },
+        "es": {
+          "title": "¿Puedo contactar directamente con Sara?",
+          "body": "Sí. Puedes utilizar WhatsApp o el formulario de contacto."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 4,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-6",
+      "translations": {
+        "fr": {
+          "title": "Le parcours convient-il à mon niveau ?",
+          "body": "Votre niveau et vos objectifs sont discutés avec l’enseignante avant de définir le parcours."
+        },
+        "ar": {
+          "title": "هل يناسب التدريب مستواي؟",
+          "body": "يتم مناقشة مستواك وأهدافك مع المعلمة قبل تحديد المسار."
+        },
+        "en": {
+          "title": "Will lessons suit my level?",
+          "body": "Your level and goals are discussed with the instructor before a path is agreed."
+        },
+        "es": {
+          "title": "¿Las clases se adaptan a mi nivel?",
+          "body": "El contenido se adapta a tus objetivos y tu nivel, con orientación personal."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 5,
+      "details": {}
+    },
+    {
+      "kind": "faq",
+      "slug": "faq-7",
+      "translations": {
+        "fr": {
+          "title": "L’académie délivre-t-elle le certificat officiel TCF ?",
+          "body": "Non. L’académie propose une préparation indépendante et n’organise pas l’examen officiel."
+        },
+        "ar": {
+          "title": "هل تمنح الأكاديمية شهادة TCF الرسمية؟",
+          "body": "لا. الأكاديمية تقدم تحضيرًا مستقلًا ولا تدير الاختبار الرسمي."
+        },
+        "en": {
+          "title": "Does the academy issue an official TCF certificate?",
+          "body": "No. The academy provides independent preparation and does not administer the official examination."
+        },
+        "es": {
+          "title": "¿La academia expide un certificado oficial TCF?",
+          "body": "No. La academia ofrece preparación independiente y no expide certificados oficiales del TCF."
+        }
+      },
+      "status": "published",
+      "approved": true,
+      "sort_order": 6,
+      "details": {}
+    },
+    {
+      "kind": "article",
+      "slug": "preparer-tcf-canada",
+      "translations": {
+        "fr": {
+          "title": "Préparer le TCF Canada avec méthode",
+          "excerpt": "Commencez par faire le point sur votre niveau. Fixez des objectifs réalistes et alternez compréhension, expression et relecture de vos corrections.",
+          "body": "Commencez par faire le point sur votre niveau. Fixez des objectifs réalistes et alternez compréhension, expression et relecture de vos corrections.\n\nConseil pédagogique original, à relire et approuver par Sara avant publication. Ce contenu n’est pas une question d’examen officielle."
+        },
+        "ar": {
+          "title": "كيف تستعد لـ TCF Canada بمنهج واضح",
+          "excerpt": "ابدأ بتحديد مستواك. ضع أهدافًا واقعية ووازن بين الفهم والتعبير ومراجعة التصحيحات.",
+          "body": "ابدأ بتحديد مستواك. ضع أهدافًا واقعية ووازن بين الفهم والتعبير ومراجعة التصحيحات.\n\nنصيحة تعليمية أصلية بانتظار مراجعة سارة واعتمادها قبل النشر. ليست سؤال اختبار رسميًا."
+        },
+        "en": {
+          "title": "How to prepare for TCF Canada",
+          "excerpt": "Start by reviewing your level. Set realistic goals and balance comprehension, expression and review of your corrections.",
+          "body": "Start by reviewing your level. Set realistic goals and balance comprehension, expression and review of your corrections.\n\nOriginal teaching guidance awaiting Sara’s review and approval. This is not an official examination question."
+        },
+        "es": {
+          "title": "Cómo preparar el TCF Canada",
+          "excerpt": "Consejos prácticos para organizar tu preparación y estudiar de forma constante.",
+          "body": "Define un objetivo concreto para cada semana. Dedica tiempo a la comprensión y a la expresión, y revisa tus errores con atención. Estas orientaciones son generales y no sustituyen las instrucciones oficiales del examen."
+        }
+      },
+      "status": "draft",
+      "approved": false,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "article",
+      "slug": "expression-orale-conseils",
+      "translations": {
+        "fr": {
+          "title": "Organiser ses idées à l’oral",
+          "excerpt": "Entraînez-vous à annoncer votre idée, à la développer puis à donner un exemple. Enregistrez une courte réponse pour repérer les hésitations.",
+          "body": "Entraînez-vous à annoncer votre idée, à la développer puis à donner un exemple. Enregistrez une courte réponse pour repérer les hésitations.\n\nConseil pédagogique original, à relire et approuver par Sara avant publication. Ce contenu n’est pas une question d’examen officielle."
+        },
+        "ar": {
+          "title": "ترتيب أفكارك في التعبير الشفهي",
+          "excerpt": "تدرّب على عرض الفكرة ثم شرحها وذكر مثال. سجّل إجابة قصيرة لتلاحظ مواضع التردد.",
+          "body": "تدرّب على عرض الفكرة ثم شرحها وذكر مثال. سجّل إجابة قصيرة لتلاحظ مواضع التردد.\n\nنصيحة تعليمية أصلية بانتظار مراجعة سارة واعتمادها قبل النشر. ليست سؤال اختبار رسميًا."
+        },
+        "en": {
+          "title": "Organizing your ideas when speaking",
+          "excerpt": "Practise stating your point, developing it and giving an example. Record a short answer to notice hesitations.",
+          "body": "Practise stating your point, developing it and giving an example. Record a short answer to notice hesitations.\n\nOriginal teaching guidance awaiting Sara’s review and approval. This is not an official examination question."
+        },
+        "es": {
+          "title": "Cómo organizar las ideas al hablar",
+          "excerpt": "Consejos prácticos para organizar tu preparación y estudiar de forma constante.",
+          "body": "Define un objetivo concreto para cada semana. Dedica tiempo a la comprensión y a la expresión, y revisa tus errores con atención. Estas orientaciones son generales y no sustituyen las instrucciones oficiales del examen."
+        }
+      },
+      "status": "draft",
+      "approved": false,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "article",
+      "slug": "expression-ecrite-erreurs",
+      "translations": {
+        "fr": {
+          "title": "Relire pour mieux écrire",
+          "excerpt": "Réservez un temps de relecture. Vérifiez la consigne, la cohérence des idées et les erreurs qui reviennent dans vos propres textes.",
+          "body": "Réservez un temps de relecture. Vérifiez la consigne, la cohérence des idées et les erreurs qui reviennent dans vos propres textes.\n\nConseil pédagogique original, à relire et approuver par Sara avant publication. Ce contenu n’est pas une question d’examen officielle."
+        },
+        "ar": {
+          "title": "المراجعة لتحسين الكتابة",
+          "excerpt": "خصص وقتًا للمراجعة. تأكد من المطلوب وترابط الأفكار والأخطاء المتكررة في نصوصك.",
+          "body": "خصص وقتًا للمراجعة. تأكد من المطلوب وترابط الأفكار والأخطاء المتكررة في نصوصك.\n\nنصيحة تعليمية أصلية بانتظار مراجعة سارة واعتمادها قبل النشر. ليست سؤال اختبار رسميًا."
+        },
+        "en": {
+          "title": "Reviewing your writing",
+          "excerpt": "Set aside time for review. Check the task, the flow of ideas and the mistakes that recur in your own writing.",
+          "body": "Set aside time for review. Check the task, the flow of ideas and the mistakes that recur in your own writing.\n\nOriginal teaching guidance awaiting Sara’s review and approval. This is not an official examination question."
+        },
+        "es": {
+          "title": "Cómo revisar tus textos",
+          "excerpt": "Consejos prácticos para organizar tu preparación y estudiar de forma constante.",
+          "body": "Define un objetivo concreto para cada semana. Dedica tiempo a la comprensión y a la expresión, y revisa tus errores con atención. Estas orientaciones son generales y no sustituyen las instrucciones oficiales del examen."
+        }
+      },
+      "status": "draft",
+      "approved": false,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "policy",
+      "slug": "privacy",
+      "translations": {
+        "fr": {
+          "title": "Politique de confidentialité",
+          "body": "Brouillon à valider. Les données sont utilisées pour gérer les comptes, demandes, réservations et transactions. La propriétaire doit confirmer le responsable du traitement, les durées de conservation, les conditions de remboursement et les coordonnées légales avant lancement. Seuls les cookies nécessaires au fonctionnement sont activés. Contact : saratakidine248@gmail.com."
+        },
+        "ar": {
+          "title": "سياسة الخصوصية",
+          "body": "مسودة للاعتماد. تُستخدم البيانات لإدارة الحسابات والاستفسارات والحجوزات والمعاملات. يلزم تأكيد مسؤول البيانات ومدد الاحتفاظ وشروط الاسترداد والبيانات القانونية قبل الإطلاق. ملفات الارتباط الضرورية فقط مفعلة. للتواصل: saratakidine248@gmail.com."
+        },
+        "en": {
+          "title": "Privacy policy",
+          "body": "Draft for approval. Data is used to manage accounts, enquiries, bookings and transactions. The owner must confirm the data controller, retention periods, refund conditions and legal contact details before launch. Only essential cookies are enabled. Contact: saratakidine248@gmail.com."
+        },
+        "es": {
+          "title": "Política de privacidad",
+          "body": "Borrador pendiente de aprobación del titular. Antes del lanzamiento deben confirmarse los datos del responsable, las condiciones de pago, los plazos de cancelación, las reglas de reembolso y el tratamiento de los datos personales. Contacta con la academia si necesitas información."
+        }
+      },
+      "status": "draft",
+      "approved": false,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "policy",
+      "slug": "terms",
+      "translations": {
+        "fr": {
+          "title": "Conditions générales",
+          "body": "Brouillon à valider. Les données sont utilisées pour gérer les comptes, demandes, réservations et transactions. La propriétaire doit confirmer le responsable du traitement, les durées de conservation, les conditions de remboursement et les coordonnées légales avant lancement. Seuls les cookies nécessaires au fonctionnement sont activés. Contact : saratakidine248@gmail.com."
+        },
+        "ar": {
+          "title": "الشروط والأحكام",
+          "body": "مسودة للاعتماد. تُستخدم البيانات لإدارة الحسابات والاستفسارات والحجوزات والمعاملات. يلزم تأكيد مسؤول البيانات ومدد الاحتفاظ وشروط الاسترداد والبيانات القانونية قبل الإطلاق. ملفات الارتباط الضرورية فقط مفعلة. للتواصل: saratakidine248@gmail.com."
+        },
+        "en": {
+          "title": "Terms of service",
+          "body": "Draft for approval. Data is used to manage accounts, enquiries, bookings and transactions. The owner must confirm the data controller, retention periods, refund conditions and legal contact details before launch. Only essential cookies are enabled. Contact: saratakidine248@gmail.com."
+        },
+        "es": {
+          "title": "Condiciones del servicio",
+          "body": "Borrador pendiente de aprobación del titular. Antes del lanzamiento deben confirmarse los datos del responsable, las condiciones de pago, los plazos de cancelación, las reglas de reembolso y el tratamiento de los datos personales. Contacta con la academia si necesitas información."
+        }
+      },
+      "status": "draft",
+      "approved": false,
+      "sort_order": 0,
+      "details": {}
+    },
+    {
+      "kind": "policy",
+      "slug": "refund",
+      "translations": {
+        "fr": {
+          "title": "Annulation et remboursement",
+          "body": "Brouillon à valider. Les données sont utilisées pour gérer les comptes, demandes, réservations et transactions. La propriétaire doit confirmer le responsable du traitement, les durées de conservation, les conditions de remboursement et les coordonnées légales avant lancement. Seuls les cookies nécessaires au fonctionnement sont activés. Contact : saratakidine248@gmail.com."
+        },
+        "ar": {
+          "title": "سياسة الإلغاء والاسترداد",
+          "body": "مسودة للاعتماد. تُستخدم البيانات لإدارة الحسابات والاستفسارات والحجوزات والمعاملات. يلزم تأكيد مسؤول البيانات ومدد الاحتفاظ وشروط الاسترداد والبيانات القانونية قبل الإطلاق. ملفات الارتباط الضرورية فقط مفعلة. للتواصل: saratakidine248@gmail.com."
+        },
+        "en": {
+          "title": "Cancellation & refund policy",
+          "body": "Draft for approval. Data is used to manage accounts, enquiries, bookings and transactions. The owner must confirm the data controller, retention periods, refund conditions and legal contact details before launch. Only essential cookies are enabled. Contact: saratakidine248@gmail.com."
+        },
+        "es": {
+          "title": "Política de cancelación y reembolso",
+          "body": "Borrador pendiente de aprobación del titular. Antes del lanzamiento deben confirmarse los datos del responsable, las condiciones de pago, los plazos de cancelación, las reglas de reembolso y el tratamiento de los datos personales. Contacta con la academia si necesitas información."
+        }
+      },
+      "status": "draft",
+      "approved": false,
+      "sort_order": 0,
+      "details": {}
+    }
+  ],
+  "settings": {
+    "public_stage": "1",
+    "default_language": "fr",
+    "review_version": "1",
+    "site_name": "TCF Academy by Sara",
+    "primary_domain": "https://tcfcanadaacademy.com",
+    "phone": "+20 102 244 3836",
+    "whatsapp": "+20 102 244 3836",
+    "email": "saratakidine248@gmail.com",
+    "instagram_url": "",
+    "facebook_url": "",
+    "tiktok_url": "",
+    "youtube_url": "",
+    "instructor_image": "",
+    "academy_timezone": "Africa/Cairo",
+    "legal_approved": "0",
+    "search_console": "",
+    "seo_description_fr": "Préparez votre TCF Canada avec Sara Taki : cours individuels de français en ligne et accompagnement personnalisé.",
+    "seo_description_ar": "استعد لاختبار TCF Canada مع سارة تقي من خلال دروس فرنسية فردية أونلاين ومتابعة شخصية.",
+    "seo_description_en": "Prepare for TCF Canada with Sara Taki through individual online French lessons and personalized guidance.",
+    "hero_title_fr": "Réussissez votre TCF Canada",
+    "hero_highlight_fr": "avec Sara Taki.",
+    "hero_description_fr": "Des cours individuels en ligne, une méthode structurée et un accompagnement qui s’adapte à vous. Avancez avec un objectif clair, à chaque séance.",
+    "bio_fr": "Je suis Sara Taki, professeure de français. J’accompagne les candidats au TCF Canada grâce à des cours individuels en ligne, une préparation structurée et des corrections personnalisées.",
+    "hero_title_ar": "استعد لاختبار TCF Canada بثقة",
+    "hero_highlight_ar": "مع سارة تقي.",
+    "hero_description_ar": "دروس فردية عبر الإنترنت، وتدريب منظم، ومتابعة شخصية تناسب أهدافك. تقدّم بخطوات واضحة في كل حصة.",
+    "bio_ar": "أنا سارة تقي، معلمة لغة فرنسية. أساعد المتقدمين لاختبار TCF Canada من خلال دروس فردية عبر الإنترنت وتدريب منظم وتصحيح شخصي.",
+    "hero_title_en": "Prepare for TCF Canada",
+    "hero_highlight_en": "with confidence.",
+    "hero_description_en": "Personalized online lessons, structured preparation, and guidance that adapts to you. Move forward with a clear purpose in every session.",
+    "bio_en": "I am Sara Taki, a French teacher helping TCF Canada candidates prepare through individual online lessons, structured practice and personalized feedback.",
+    "hero_title_es": "Prepárate para el TCF Canada",
+    "hero_highlight_es": "con confianza.",
+    "hero_description_es": "Clases de francés personalizadas, práctica organizada y un camino de aprendizaje a tu medida.",
+    "bio_es": "Soy Sara Taki, profesora de francés. Acompaño a estudiantes y candidatos al TCF Canada con clases individuales, práctica y orientación personal.",
+    "seo_description_es": "TCF Academy by Sara: clases de francés en línea, preparación TCF Canada y orientación personalizada.",
+    "logo_image": ""
+  }
+}

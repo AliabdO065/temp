@@ -1,0 +1,6 @@
+@extends('layout')
+@section('title',$article->title())
+@section('description',$article->localized()['excerpt']??'')
+@section('content')
+<article><header class="page-intro container article-intro"><div class="breadcrumbs"><a href="{{ $site->url('resources') }}">{{ __('academy.resources') }}</a><span>/</span>{{ $article->title() }}</div><span class="eyebrow">{{ __('academy.resources') }}</span><h1>{{ $article->title() }}</h1><p>{{ $article->localized()['excerpt']??'' }}</p><small>Sara Taki · {{ $article->published_at?->format('d/m/Y') }}</small></header><div class="container"><img class="article-cover" src="{{ asset($article->image?:'images/books.jpg') }}" alt="{{ $article->title() }}" width="1400" height="700"></div><div class="article-body prose section"><p>{{ $article->localized()['body']??'' }}</p><div class="share-links"><a href="https://www.facebook.com/sharer/sharer.php?u={{ rawurlencode(request()->url()) }}" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/?text={{ rawurlencode($article->title().' '.request()->url()) }}" target="_blank" rel="noopener">WhatsApp</a></div><a class="text-link" href="{{ $site->url('resources') }}">{{ __('academy.back') }}</a></div></article>
+@endsection

@@ -1,0 +1,3 @@
+@extends('portal')
+@section('title',$learning->translated($lesson))
+@section('content')<div class="page-heading"><div><h1>{{ $learning->translated($lesson) }}</h1></div><a class="button button-outline" href="{{ url('account/levels/'.$lesson->level_id) }}">{{ __('learning.open_level') }}</a></div><article class="panel form-panel lesson-content"><div class="learning-text">{{ $learning->translated($lesson,'body') }}</div>@if($lesson->type==='pdf')<div class="row-actions"><a class="button" href="{{ url('account/lessons/'.$lesson->id.'/file') }}" target="_blank" rel="noopener">{{ __('learning.view_pdf') }}</a><a class="button button-outline" href="{{ url('account/lessons/'.$lesson->id.'/file?download=1') }}">{{ __('academy.download') }}</a></div>@endif</article>@endsection
