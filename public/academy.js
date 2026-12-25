@@ -32,3 +32,10 @@
  let imageUrl;document.querySelector('[data-image-input]')?.addEventListener('change',e=>{const file=e.target.files[0],preview=document.querySelector('.upload-preview');if(!file||!preview)return;if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(file);preview.src=imageUrl});
  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
 })();
+// Homepage hero slideshow: cross-fade every 4.5 s; still for reduced motion.
+(() => {
+ const slides = [...document.querySelectorAll('.hero-slide')];
+ if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ let i = 0;
+ setInterval(() => { if (document.hidden) return; slides[i].classList.remove('is-active'); i = (i + 1) % slides.length; slides[i].classList.add('is-active'); }, 4500);
+})();

@@ -1,0 +1,11 @@
+@extends('portal')
+@section('title',__('learning.practice'))
+@section('content')
+<div class="page-heading"><div><span class="eyebrow">TCF CANADA</span><h1>{{ __('learning.practice') }}</h1><p>{{ __('learning.practice_intro') }}</p></div></div>
+<p class="practice-disclaimer">{{ __('learning.practice_disclaimer') }}</p>
+@if($tests->isEmpty())<div class="panel empty-state">@include('components.icon',['name'=>'clock'])<h2>{{ __('learning.no_practice') }}</h2></div>@endif
+<div class="practice-skills">@foreach(\App\Services\Practice::SKILLS as $skill=>$icon)@continue(!$tests->has($skill))
+<section class="panel practice-skill"><h2>@include('components.icon',['name'=>$icon]) {{ __('learning.skill_'.$skill) }}</h2>@foreach($tests[$skill] as $test)@php($open=$practice->canTake(auth()->user(),$test))
+<article class="practice-test {{ $open?'':'is-locked' }}"><div><h3>{{ $learning->translated($test) }}</h3><small>@include('components.icon',['name'=>'clock']) {{ $test->duration_minutes }} {{ __('learning.minutes') }} · {{ $test->level_id?$learning->translated(\Illuminate\Support\Facades\DB::table('learning_levels')->find($test->level_id)):__('learning.free_trial') }}</small></div>@if($open)<form method="post" action="{{ url('account/practice/'.$test->id) }}">@csrf<button class="button button-small">{{ __('learning.start_practice') }}</button></form>@else<span class="status pending">{{ __('learning.locked') }}</span>@endif</article>@endforeach</section>@endforeach</div>
+@if($attempts->isNotEmpty())<section class="panel table-wrap"><h2 class="table-title">{{ __('learning.recent_attempts') }}</h2><table><thead><tr><th>{{ __('academy.title') }}</th><th>{{ __('academy.skill') }}</th><th>{{ __('learning.score') }}</th><th>{{ __('academy.date') }}</th></tr></thead><tbody>@foreach($attempts as $a)@php($snap=json_decode($a->snapshot))<tr><td><a class="text-link" href="{{ url('account/practice/attempts/'.$a->id) }}">{{ $learning->translated($snap->test) }}</a></td><td>{{ __('learning.skill_'.$snap->test->skill) }}</td><td>{{ $a->percentage!==null?$a->percentage.'%':__('learning.self_review') }}</td><td>{{ \Carbon\Carbon::parse($a->completed_at)->format('d/m/Y H:i') }}</td></tr>@endforeach</tbody></table></section>@endif
+@endsection

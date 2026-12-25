@@ -8,9 +8,12 @@ use Illuminate\Support\Facades\Storage;
 
 class LearningSeeder extends Seeder
 {
+    /** Set by academy:demo-content to add the labelled sample lessons on a server too. */
+    public bool $force = false;
+
     public function run(): void
     {
-        $demo = app()->environment(['local', 'testing']);
+        $demo = $this->force || app()->environment(['local', 'testing']);
         $data = json_decode(file_get_contents(resource_path('data/learning-demo.json')), true, 512, JSON_THROW_ON_ERROR);
         foreach ($data['levels'] as $level) {
             DB::table('learning_levels')->insertOrIgnore(['id' => $level['position'], 'position' => $level['position'], 'min_score' => $level['min_score'], 'translations' => json_encode($level['translations'], JSON_UNESCAPED_UNICODE), 'created_at' => now(), 'updated_at' => now()]);

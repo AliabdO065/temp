@@ -1,0 +1,133 @@
+/* Canada flag theme (red + white) with animated waves, bubbles and maple leaves. Loaded last; remove the <link> to revert. */
+:root{--navy:#b0170e;--ink:#1f1d22;--red:#d52b1e;--red-dark:#a3160d;--muted:#5f5d66;--line:#efe1df;--tint:#fdf3f2;--sea-top:#d52b1e;--sea-deep:#7e0f09}
+
+/* Base surfaces */
+.studio-site{background:#fff;overflow-x:clip}
+.studio-site .header,.studio-site .header nav{background:#ffffffee}
+.studio-site .header{backdrop-filter:blur(8px)}
+.studio-site .button{background:var(--red);border-color:var(--red);border-radius:40px}
+.studio-site .button:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.studio-site .button-outline{background:transparent;color:var(--red);border-color:var(--red)}
+.studio-site .button-outline:hover{background:var(--tint);color:var(--red-dark)}
+.studio-site .button-white{background:#fff;border-color:#fff;color:var(--red)}
+.studio-site .button-white:hover{background:#ffeceb;border-color:#ffeceb;color:var(--red-dark)}
+.studio-site .button-line-light{background:transparent;border-color:#ffffffaa;color:#fff}
+.studio-site .button-line-light:hover{background:#ffffff1f;border-color:#fff}
+.language-form button:hover,.language-form button[aria-current=true]{background:var(--tint);color:var(--red)}
+.studio-site .section-tinted,.studio-site .studio-sara,.studio-site .catalog-filters,.studio-next{background:var(--tint)}
+.studio-site .course-card,.studio-site .article-card,.studio-site .package-card,.studio-site .panel{background:#fff;border-radius:16px}
+.studio-course-row:hover{background:var(--tint)}
+.studio-site .instructor-visual,.studio-site .instructor-monogram{background:#fde4e2;border-color:#f3b9b4}
+.studio-site .instructor-label{background:#fff;border-color:#f3c6c2}
+.studio-site .skill-speaking .course-art-content{background:#fde4e2}
+.studio-site .skill-writing .course-art-content{background:#fff0ef}
+.studio-site .footer{background:#fff7f6}
+.studio-site .footer p,.studio-site .footer a:not(.brand),.studio-site .disclaimer{color:#6a5f60}
+
+/* Inner-page photo scene (studio) in Canada red */
+.studio-scene{background:var(--sea-deep)}
+.studio-scene-shade{background:linear-gradient(90deg,#7e0f09b8,transparent 85%)}
+.studio-greeting,.studio-photo-caption,.studio-scene-label{color:#fff}
+.studio-greeting i{color:#ffd9d5}
+
+/* Wave divider (same technique as the reference: two SVG layers sliding sideways) */
+.wave{height:90px;overflow:hidden;position:relative;direction:ltr;margin-top:40px}
+.wave svg{position:absolute;left:0;bottom:-1px;width:200%;height:100%;fill:var(--sea-top);animation:flow 9s linear infinite}
+.wave svg+svg{opacity:.4;height:80%;animation-duration:5s}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+/* Red "sea" sections with rising bubbles and maple leaves */
+.sea{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(var(--sea-top),var(--sea-deep));color:#fff}
+.sea h2{color:#fff}
+.sea p{color:#ffe3e0}
+.sea .eyebrow,.sea .eyebrow.light{color:#ffd0cb}
+.bubbles{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bubbles i{position:absolute;bottom:-40px;width:var(--s,18px);height:var(--s,18px);border:2px solid #ffffff88;border-radius:50%;animation:rise 8s ease-in infinite}
+.bubbles i.leaf{border:0;border-radius:0;background:#ffffffaa;width:calc(var(--s) + 8px);height:calc(var(--s) + 8px);-webkit-mask:url("logo-leaf.svg") center/contain no-repeat;mask:url("logo-leaf.svg") center/contain no-repeat;animation-name:rise-spin}
+@keyframes rise{to{transform:translateY(-560px);opacity:0}}
+@keyframes rise-spin{to{transform:translateY(-560px) rotate(200deg);opacity:0}}
+
+.sea-skills-band{padding-block:40px 90px;text-align:center}
+.sea-skills-band p{max-width:620px;margin:14px auto 0}
+.sea-skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.sea-skills a{display:grid;justify-items:center;gap:14px;padding:30px 16px;background:#ffffff1c;border:1px solid #ffffff33;border-radius:45% 55% 40% 60%/14% 16% 12% 15%;font-weight:700;transition:background .25s,transform .25s}
+.sea-skills a:hover{background:#ffffff33;transform:translateY(-4px)}
+.sea-skills b{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:#fff;color:var(--red);animation:float 3s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+.sea-skills b .icon{width:32px;height:32px}
+@keyframes float{to{transform:translateY(-10px)}}
+
+/* Closing call-to-action becomes a red sea too */
+.wave-closing{margin-top:0}
+.studio-site .closing.sea{background:linear-gradient(var(--sea-top),var(--sea-deep));padding-block:50px 70px}
+.studio-site .closing h2{color:#fff}
+.studio-site .closing p{color:#ffe3e0}
+.closing.sea>.container{display:flex;align-items:center;justify-content:space-between;gap:40px}
+
+/* WhatsApp QR card */
+.qr-card{display:flex;align-items:center;gap:18px;padding:14px 20px 14px 14px;margin:26px 0;border:1px solid var(--line);border-radius:18px;background:#fff;max-width:420px;box-shadow:0 10px 30px #d52b1e14;transition:transform .25s}
+html[dir=rtl] .qr-card{padding:14px 14px 14px 20px}
+.qr-card:hover{transform:translateY(-3px)}
+.qr-code{display:block;flex-shrink:0;width:120px;height:120px;padding:6px;background:#fff;border-radius:10px}
+.qr-code svg{display:block;width:100%;height:100%}
+.qr-code .dark{fill:#1f1d22}
+.qr-text{display:grid;gap:4px}
+.qr-text strong{color:var(--ink);font-size:15px}
+.qr-text small{color:var(--muted);font-size:13px;line-height:1.6}
+.qr-light{margin:0;flex-shrink:0;background:#ffffff14;border-color:#ffffff44;box-shadow:none}
+.qr-light .qr-text strong,.qr-light .qr-text small{color:#fff}
+.admin-qr{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:10px;padding-top:18px;border-top:1px solid var(--line)}
+.admin-qr h3{width:100%;font-size:15px}
+.admin-qr .qr-code{border:1px solid var(--line)}
+
+/* WhatsApp floating button: WhatsApp green with a soft pulse */
+.studio-site .whatsapp-float,.whatsapp-float{background:#25d366;border-color:#ffffff88;box-shadow:0 8px 24px #128c7e55}
+.whatsapp-float::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{to{transform:scale(1.7);opacity:0}}
+
+/* Dashboards: same red palette */
+.portal-body{background:#fdf9f9}
+.portal-body .sidebar{background:#fff}
+.portal-body .sidebar a.active{background:var(--tint);color:var(--red)}
+.portal-body .button{background:var(--red);border-color:var(--red)}
+.portal-body .button-outline{background:transparent;color:var(--red);border-color:var(--red)}
+
+@media(max-width:900px){
+ .sea-skills{grid-template-columns:1fr 1fr;gap:14px}
+ .closing.sea>.container{display:block}
+ .qr-light{display:none}
+ .wave{height:60px}
+}
+@media(max-width:560px){
+ .qr-card{display:none}
+
+}
+@media(prefers-reduced-motion:reduce){
+ .wave svg,.bubbles i,.sea-skills b,.whatsapp-float::after{animation:none!important}
+ .bubbles{display:none}
+}
+@media print{.wave,.bubbles{display:none!important}}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;flex-shrink:0}
+.hero-actions .icon{width:18px;height:18px}
+.learning-result{background:linear-gradient(135deg,#d52b1e,#7e0f09)!important;border-color:transparent!important}
+
+/* Homepage hero: full-width photo slideshow (cross-fade + slow zoom), red shade and white wave */
+.hero-slides{position:relative;min-height:min(86vh,720px);display:grid;align-items:center;overflow:hidden;isolation:isolate;color:#fff;text-align:center;padding:90px 0 140px}
+.hero-slides-media{position:absolute;inset:0;z-index:-2;background:var(--sea-deep)}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);transition:opacity 1s ease,transform 7s linear}
+.hero-slide.is-active{opacity:1;transform:scale(1.14)}
+.hero-slides-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#7e0f09cc 0%,#2a0705a6 55%,#7e0f09e0 100%)}
+.hero-slides-content{max-width:920px}
+.studio-site .hero-slides h1{color:#fff;font-size:clamp(40px,6vw,78px);line-height:1.1;margin:14px auto 22px;text-wrap:balance;text-shadow:0 4px 30px #0005}
+.studio-site:lang(ar) .hero-slides h1{line-height:1.35;font-size:clamp(36px,5vw,66px)}
+.hero-slides h1 em{color:#ffd0cb}
+.hero-slides p{color:#ffe9e7;font-size:18px;line-height:1.9;max-width:680px;margin:0 auto}
+.hero-slides .hero-actions{justify-content:center;margin-top:34px}
+.hero-slides-note{display:block;margin-top:26px;font-size:13px;color:#ffd9d5}
+.wave-hero{position:absolute;left:0;right:0;bottom:-1px;margin:0;z-index:1}
+.wave-hero svg{fill:var(--sea-top)}
+@media(max-width:700px){.hero-slides{min-height:0;padding:70px 0 110px}.hero-slides p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.hero-slide{transition:none;transform:none!important}}
+.hero-slide-previews{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.hero-slide-previews img{width:120px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.studio-site .hero-slides .eyebrow{color:#ffd0cb}

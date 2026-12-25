@@ -2,14 +2,14 @@
 <!doctype html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>@yield('title',__('academy.dashboard')) · {{ $site->get('site_name') }}</title><link rel="icon" href="{{ asset($site->get('logo_image') ?: 'logo.svg') }}">
-@foreach(['manrope.css','tajawal.css','academy.css','portal.css','studio.css','learning.css'] as $css)<link rel="stylesheet" href="{{ asset($css) }}?v=20261220">@endforeach
+@foreach(['manrope.css','tajawal.css','academy.css','portal.css','studio.css','learning.css','canada.css'] as $css)<link rel="stylesheet" href="{{ asset($css) }}?v=20261224">@endforeach
 <script src="{{ asset('academy.js') }}" defer></script></head>
 <body class="portal-body"><aside class="sidebar"><a class="brand" href="{{ url($admin?'admin':'account') }}"><img src="{{ asset($site->get('logo_image') ?: 'logo.svg') }}" width="38" height="38" alt=""><span><strong>{{ $site->get('site_name','TCF Academy by Sara') }}</strong></span></a><span class="sidebar-label">{{ __($admin?'academy.admin':'academy.account') }}</span>
 <nav>
 @if($admin)
 @php($groups=[
  'academy.dashboard'=>['admin'=>['dashboard','grid'],'admin/students'=>['students','users']],
- 'academy.learning_path'=>['admin/learning/levels'=>['learning_levels','layers'],'admin/learning/lessons'=>['learning_lessons','book'],'admin/learning/questions'=>['learning_questions','file']],
+ 'academy.learning_path'=>['admin/learning/levels'=>['learning_levels','layers'],'admin/learning/lessons'=>['learning_lessons','book'],'admin/learning/questions'=>['learning_questions','file'],'admin/learning/practice'=>['practice_tests','clock'],'admin/learning/practice-questions'=>['practice_questions','file']],
  'academy.payments'=>['admin/learning/plans'=>['learning_plans','credit'],'admin/learning/methods'=>['learning_methods','settings'],'admin/transfers'=>['learning_transfers','credit'],'admin/payments'=>['payments','credit']],
  'academy.content'=>['admin/content/course'=>['courses','book'],'admin/content/package'=>['packages','layers'],'admin/content/article'=>['articles','file'],'admin/content/faq'=>['faqs','chat'],'admin/content/testimonial'=>['testimonials','users'],'admin/content/policy'=>['policies','file']],
  'academy.settings'=>['admin/bookings'=>['bookings','calendar'],'admin/availability'=>['availability','clock'],'admin/messages'=>['messages','chat'],'admin/mail'=>['mail','file'],'admin/stages'=>['stages','layers'],'admin/features'=>['learning_features','layers'],'admin/settings'=>['settings','settings']]
@@ -23,7 +23,7 @@
 </div></details>
 @endforeach
 @else
-@php($links=['account'=>['dashboard','grid'],'account/learning'=>['learning_path','layers'],'account/placement'=>['learning_placement','file'],'account/subscriptions'=>['learning_subscriptions','credit'],'account/courses'=>['my_courses','book'],'account/bookings'=>['my_bookings','calendar'],'account/payments'=>['my_payments','credit'],'account/profile'=>['profile','user']])
+@php($links=['account'=>['dashboard','grid'],'account/learning'=>['learning_path','layers'],'account/practice'=>['practice','clock'],'account/placement'=>['learning_placement','file'],'account/subscriptions'=>['learning_subscriptions','credit'],'account/courses'=>['my_courses','book'],'account/bookings'=>['my_bookings','calendar'],'account/payments'=>['my_payments','credit'],'account/profile'=>['profile','user']])
 @foreach($links as $path=>[$label,$icon])<a href="{{ url($path) }}" @class(['active'=>request()->path()===$path])>@include('components.icon',['name'=>$icon])<span>{{ __('academy.'.$label) }}</span></a>@endforeach
 @endif
 </nav><div class="sidebar-foot"><a href="{{ url('/') }}" target="_blank" rel="noopener">@include('components.icon',['name'=>'globe']) {{ __('academy.view_site') }}</a><form method="post" action="{{ url('logout') }}">@csrf<button>{{ __('academy.logout') }}</button></form></div></aside>

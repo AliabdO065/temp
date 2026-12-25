@@ -284,7 +284,7 @@ class AdminController
 
     public function saveSettings(Request $r)
     {
-        $rules = ['site_name' => 'required|string|max:100', 'primary_domain' => 'nullable|url:https|max:160', 'default_language' => 'required|in:fr,ar,en,es', 'phone' => 'required|string|max:35', 'whatsapp' => 'required|regex:/^[+\d\s()-]{7,30}$/', 'email' => 'required|email|max:200', 'academy_timezone' => 'required|timezone:all', 'legal_approved' => 'sometimes|boolean', 'search_console' => 'nullable|regex:/^[a-zA-Z0-9_-]+$/|max:150', 'instructor_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096', 'logo_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'];
+        $rules = ['site_name' => 'required|string|max:100', 'primary_domain' => 'nullable|url:https|max:160', 'default_language' => 'required|in:fr,ar,en,es', 'phone' => 'required|string|max:35', 'whatsapp' => 'required|regex:/^[+\d\s()-]{7,30}$/', 'email' => 'required|email|max:200', 'academy_timezone' => 'required|timezone:all', 'legal_approved' => 'sometimes|boolean', 'search_console' => 'nullable|regex:/^[a-zA-Z0-9_-]+$/|max:150', 'instructor_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096', 'logo_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048', 'hero_slides' => 'nullable|array|max:5', 'hero_slides.*' => 'image|mimes:jpg,jpeg,png,webp|max:4096', 'hero_slides_reset' => 'sometimes|boolean'];
         foreach (['facebook', 'instagram', 'youtube', 'tiktok'] as $s) {
             $rules[$s.'_url'] = 'nullable|url:https|max:250';
         }
@@ -294,7 +294,18 @@ class AdminController
             }
         }
         $data = $r->validate($rules);
-        unset($data['instructor_image'], $data['logo_image']);
+        unset($data['instructor_image'], $data['logo_image'], $data['hero_slides'], $data['hero_slides_reset']);
+        if ($r->hasFile('hero_slides')) {
+            $slides = [];
+            foreach ($r->file('hero_slides') as $file) {
+                $name = bin2hex(random_bytes(16)).'.'.$file->extension();
+                $file->move(public_path('images/uploads'), $name);
+                $slides[] = 'images/uploads/'.$name;
+            }
+            $data['hero_slides'] = json_encode($slides);
+        } elseif ($r->boolean('hero_slides_reset')) {
+            $data['hero_slides'] = '';
+        }
         if ($r->hasFile('logo_image')) {
             $file = $r->file('logo_image');
             $name = bin2hex(random_bytes(16)).'.'.$file->extension();

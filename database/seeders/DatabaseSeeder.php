@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             DB::table('site_settings')->insertOrIgnore(['key' => $key, 'value' => $key === 'public_stage' && app()->environment('testing') ? '4' : $value]);
         }
         $this->call(LearningSeeder::class);
+        $this->call(PracticeSeeder::class);
         DB::table('schedule_locks')->insertOrIgnore(['id' => 1, 'name' => 'instructor']);
         foreach ($data['contents'] as $item) {
             if (! Content::where('slug', $item['slug'])->exists()) {

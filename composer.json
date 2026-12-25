@@ -5,6 +5,7 @@
     "license": "proprietary",
     "require": {
         "php": "^8.4",
+        "chillerlan/php-qrcode": "^5.0",
         "laravel/framework": "^13.17"
     },
     "require-dev": {

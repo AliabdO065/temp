@@ -9,6 +9,7 @@ use App\Services\BookingService;
 use App\Services\PayPal;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
@@ -240,6 +241,49 @@ class AcademyTest extends TestCase
         $this->withSession(['locale' => 'ar'])->post('/contact', ['name' => 'طالب', 'email' => 'contact@example.test', 'subject' => 'دروس', 'message' => 'أود معرفة التفاصيل', 'consent' => '1'])->assertRedirect();
         $this->assertDatabaseHas('contact_messages', ['email' => 'contact@example.test', 'locale' => 'ar']);
         $this->assertDatabaseHas('mail_deliveries', ['recipient' => 'contact@example.test', 'status' => 'held', 'locale' => 'ar']);
+    }
+
+    public function test_whatsapp_qr_follows_the_configured_number(): void
+    {
+        DB::table('site_settings')->updateOrInsert(['key' => 'whatsapp'], ['value' => '+1 (555) 010-2030']);
+        $this->get('/contact')->assertOk()->assertSee('qr-svg', false)->assertSee('qr-card', false);
+        $this->actingAs($this->admin())->get('/admin/settings')->assertOk()->assertSee('download="whatsapp-qr.svg"', false);
+
+        DB::table('site_settings')->where('key', 'whatsapp')->update(['value' => '']);
+        app(\App\Services\Site::class)->refresh();
+        $this->get('/contact')->assertOk()->assertDontSee('qr-card', false);
+    }
+
+    public function test_hero_slideshow_uses_uploaded_images_and_can_return_to_defaults(): void
+    {
+        $this->get('/')->assertOk()->assertSee('images/study.jpg')->assertSee('images/books.jpg')->assertSee('hero-slide is-active', false);
+        $settings = DB::table('site_settings')->pluck('value', 'key');
+        $payload = ['whatsapp' => '+1 555 010 2030'];
+        foreach (['site_name', 'default_language', 'phone', 'email', 'academy_timezone'] as $key) {
+            $payload[$key] = $settings[$key] ?? '';
+        }
+        $payload['phone'] = $payload['phone'] ?: '+1 555 010 2030';
+        foreach (['fr', 'ar', 'en', 'es'] as $l) {
+            foreach (['hero_title', 'hero_highlight', 'hero_description', 'bio', 'seo_description'] as $k) {
+                $payload[$k.'_'.$l] = $settings[$k.'_'.$l] ?? 'Texte';
+            }
+        }
+        $admin = $this->admin();
+        $this->actingAs($admin)->put('/admin/settings', $payload + ['hero_slides' => [UploadedFile::fake()->image('one.jpg', 1600, 900), UploadedFile::fake()->image('two.webp', 1600, 900)]])->assertSessionHasNoErrors();
+        $slides = json_decode(DB::table('site_settings')->where('key', 'hero_slides')->value('value'), true);
+        try {
+            $this->assertCount(2, $slides);
+            app(\App\Services\Site::class)->refresh();
+            $this->get('/')->assertSee($slides[0])->assertSee($slides[1])->assertDontSee('images/books.jpg');
+            $this->actingAs($admin)->put('/admin/settings', $payload + ['hero_slides' => [UploadedFile::fake()->create('x.svg', 5, 'image/svg+xml')]])->assertSessionHasErrors('hero_slides.0');
+            $this->actingAs($admin)->put('/admin/settings', $payload + ['hero_slides_reset' => 1])->assertSessionHasNoErrors();
+            app(\App\Services\Site::class)->refresh();
+            $this->get('/')->assertSee('images/books.jpg');
+        } finally {
+            foreach ($slides as $path) {
+                @unlink(public_path($path));
+            }
+        }
     }
 
     public function test_honeypot_rejects_contact_without_storing(): void

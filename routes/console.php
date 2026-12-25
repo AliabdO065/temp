@@ -45,3 +45,28 @@ Artisan::command('academy:stage {stage? : Public phase, 1 to 4}', function () {
 
     return 0;
 });
+
+/* Labelled sample lessons, placement questions and practice tests for a handover.
+   Adds only what is missing; never edits or deletes existing rows, accounts or uploads. */
+Artisan::command('academy:demo-content {--force : Skip the confirmation}', function () {
+    if (! $this->option('force') && ! $this->confirm('Add the labelled sample content where it is missing?', true)) {
+        return 1;
+    }
+    $before = ['lessons' => DB::table('learning_lessons')->count(), 'practice' => DB::table('practice_tests')->count()];
+    $learning = new \Database\Seeders\LearningSeeder;
+    $learning->force = true;
+    $learning->run();
+    $practice = new \Database\Seeders\PracticeSeeder;
+    $practice->force = true;
+    $practice->run();
+    $placement = 0;
+    if (! DB::table('placement_questions')->where('active', true)->exists()) {
+        $placement = DB::table('placement_questions')->update(['active' => true, 'updated_at' => now()]);
+    }
+    $this->info('Lessons added: '.(DB::table('learning_lessons')->count() - $before['lessons']));
+    $this->info('Practice tests added: '.(DB::table('practice_tests')->count() - $before['practice']));
+    $this->info('Placement questions activated: '.$placement);
+    $this->line('Plans, prices and payment methods were not changed: approve them in administration.');
+
+    return 0;
+});

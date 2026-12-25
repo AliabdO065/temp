@@ -2,6 +2,10 @@
 
 namespace App\Services;
 
+use chillerlan\QRCode\Common\EccLevel;
+use chillerlan\QRCode\Output\QROutputInterface;
+use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 
@@ -46,7 +50,7 @@ class Site
         return match (true) {
             $path === 'admin', $path === 'admin/settings', str_starts_with($path, 'admin/language/'), str_starts_with($path, 'admin/messages'), str_starts_with($path, 'admin/content/policy') => 1,
             str_starts_with($path, 'admin/content/'), str_starts_with($path, 'admin/materials/'), str_starts_with($path, 'admin/learning/plans') => 2,
-            str_starts_with($path, 'admin/students'), str_starts_with($path, 'admin/bookings'), str_starts_with($path, 'admin/availability'), str_starts_with($path, 'admin/blocked'), str_starts_with($path, 'admin/learning/levels'), str_starts_with($path, 'admin/learning/lessons'), str_starts_with($path, 'admin/learning/questions') => 3,
+            str_starts_with($path, 'admin/students'), str_starts_with($path, 'admin/bookings'), str_starts_with($path, 'admin/availability'), str_starts_with($path, 'admin/blocked'), str_starts_with($path, 'admin/learning/levels'), str_starts_with($path, 'admin/learning/lessons'), str_starts_with($path, 'admin/learning/questions'), str_starts_with($path, 'admin/learning/practice') => 3,
             default => 4,
         };
     }
@@ -75,6 +79,31 @@ class Site
     public function whatsapp(): string
     {
         return 'https://wa.me/'.preg_replace('/\D/', '', $this->get('whatsapp', '')).'?text='.rawurlencode(__('academy.whatsapp_message'));
+    }
+
+    /** Homepage slideshow images: owner uploads, or the bundled illustrative photographs. */
+    public function heroSlides(): array
+    {
+        $slides = json_decode($this->get('hero_slides', '') ?: '[]', true);
+
+        return is_array($slides) && $slides ? array_values($slides) : ['images/study.jpg', 'images/books.jpg'];
+    }
+
+    /** Inline SVG QR code for the plain WhatsApp link (short and reliable to scan or print). */
+    public function whatsappQr(): string
+    {
+        $number = preg_replace('/\D/', '', $this->get('whatsapp', ''));
+        if ($number === '') {
+            return '';
+        }
+
+        return (new QRCode(new QROptions([
+            'outputType' => QROutputInterface::MARKUP_SVG,
+            'outputBase64' => false,
+            'svgAddXmlHeader' => false,
+            'eccLevel' => EccLevel::M,
+            'cssClass' => 'qr-svg',
+        ])))->render('https://wa.me/'.$number);
     }
 
     public function reviewUrl(int $stage): string
