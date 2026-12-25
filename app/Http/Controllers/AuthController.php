@@ -39,7 +39,9 @@ class AuthController
 
     public function register(Request $r, AcademyMail $mail)
     {
-        abort_if(app()->environment('production') && app(Site::class)->get('legal_approved') !== '1', 422, __('academy.legal_launch_block'));
+        if (app()->environment('production') && app(Site::class)->get('legal_approved') !== '1') {
+            throw ValidationException::withMessages(['email' => __('academy.legal_launch_block')]);
+        }
         $data = $r->validate(['name' => 'required|string|max:120', 'email' => 'required|email|max:200|unique:users,email', 'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()], 'locale' => 'required|in:fr,ar,en,es', 'timezone' => 'required|timezone:all', 'consent' => 'accepted', 'website' => 'prohibited']);
         $user = User::create(collect($data)->only(['name', 'email', 'password', 'locale', 'timezone'])->all());
         $user->forceFill(['consented_at' => now()])->save();

@@ -26,7 +26,19 @@ class AdminController
 
     public function index()
     {
-        return view('admin.dashboard', ['studentCount' => User::where('role', 'student')->count(), 'enrollmentCount' => DB::table('enrollments')->where('status', 'active')->count(), 'bookingCount' => DB::table('bookings')->where('status', 'confirmed')->count(), 'paymentCount' => DB::table('payments')->where('status', 'completed')->count(), 'revenue' => DB::table('payments')->where('status', 'completed')->selectRaw('currency, sum(amount_minor) as total')->groupBy('currency')->get(), 'payments' => DB::table('payments')->latest('id')->limit(5)->get(), 'bookings' => DB::table('bookings')->join('lesson_slots', 'lesson_slots.id', '=', 'bookings.slot_id')->join('users', 'users.id', '=', 'bookings.user_id')->select('bookings.*', 'lesson_slots.starts_at', 'users.name')->latest('bookings.id')->limit(5)->get()]);
+        $site = app(Site::class);
+        $sample = fn (string $table, string $marker) => DB::table($table)->where('active', true)->where('translations', 'like', '%'.$marker.'%')->exists();
+        $launch = [
+            ['policies', $site->get('legal_approved') === '1', 'admin/content/policy'],
+            ['whatsapp', (bool) preg_replace('/\D/', '', (string) $site->get('whatsapp')), 'admin/settings'],
+            ['payment_method', DB::table('payment_methods')->where('active', true)->exists(), 'admin/learning/methods'],
+            ['plan', DB::table('subscription_plans')->where('active', true)->where('approved', true)->exists(), 'admin/learning/plans'],
+            ['real_lessons', ! $sample('learning_lessons', 'Présentez-vous en trois phrases'), 'admin/learning/lessons'],
+            ['real_practice', ! $sample('practice_tests', '(تجريبي)'), 'admin/learning/practice'],
+            ['email', (bool) config('academy.email_enabled'), null],
+        ];
+
+        return view('admin.dashboard', ['launch' => $launch, 'studentCount' => User::where('role', 'student')->count(), 'enrollmentCount' => DB::table('enrollments')->where('status', 'active')->count(), 'bookingCount' => DB::table('bookings')->where('status', 'confirmed')->count(), 'paymentCount' => DB::table('payments')->where('status', 'completed')->count(), 'revenue' => DB::table('payments')->where('status', 'completed')->selectRaw('currency, sum(amount_minor) as total')->groupBy('currency')->get(), 'payments' => DB::table('payments')->latest('id')->limit(5)->get(), 'bookings' => DB::table('bookings')->join('lesson_slots', 'lesson_slots.id', '=', 'bookings.slot_id')->join('users', 'users.id', '=', 'bookings.user_id')->select('bookings.*', 'lesson_slots.starts_at', 'users.name')->latest('bookings.id')->limit(5)->get()]);
     }
 
     public function contents(string $kind)

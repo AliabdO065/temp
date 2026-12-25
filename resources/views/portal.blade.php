@@ -2,7 +2,7 @@
 <!doctype html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale()==='ar'?'rtl':'ltr' }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>@yield('title',__('academy.dashboard')) · {{ $site->get('site_name') }}</title><link rel="icon" href="{{ asset($site->get('logo_image') ?: 'logo.svg') }}">
-@foreach(['manrope.css','tajawal.css','academy.css','portal.css','studio.css','learning.css','canada.css'] as $css)<link rel="stylesheet" href="{{ asset($css) }}?v=20261224">@endforeach
+@foreach(['manrope.css','tajawal.css','academy.css','portal.css','studio.css','learning.css','canada.css'] as $css)<link rel="stylesheet" href="{{ asset($css) }}?v=20261225">@endforeach
 <script src="{{ asset('academy.js') }}" defer></script></head>
 <body class="portal-body"><aside class="sidebar"><a class="brand" href="{{ url($admin?'admin':'account') }}"><img src="{{ asset($site->get('logo_image') ?: 'logo.svg') }}" width="38" height="38" alt=""><span><strong>{{ $site->get('site_name','TCF Academy by Sara') }}</strong></span></a><span class="sidebar-label">{{ __($admin?'academy.admin':'academy.account') }}</span>
 <nav>

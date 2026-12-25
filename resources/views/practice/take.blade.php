@@ -8,7 +8,7 @@
 <section class="panel form-panel practice-brief"><span class="eyebrow">{{ __('learning.skill_'.$test->skill) }} · {{ $test->duration_minutes }} {{ __('learning.minutes') }}</span>@php($body=$learning->translated($test,'body'))@if($body)<div class="practice-text" dir="auto">{!! nl2br(e($body)) !!}</div>@endif
 @if($test->skill==='listening'&&$test->audio_path)<audio class="practice-audio" controls preload="metadata" controlsList="nodownload" src="{{ url('account/practice/'.$test->id.'/audio') }}"></audio>@endif</section>
 @if($graded)@foreach($questions as $q)@php($t=json_decode($q['translations'],true))@php($l=$t[app()->getLocale()]??$t['fr'])
-<fieldset class="panel form-panel placement-question" data-question><legend>{{ $loop->iteration }} · {{ $l['title'] }}</legend>@foreach(['A','B','C','D'] as $key)<label class="placement-option"><input type="radio" name="answers[{{ $q['id'] }}]" value="{{ $key }}"><span>{{ $l[$key] }}</span></label>@endforeach</fieldset>@endforeach
+<fieldset class="panel form-panel placement-question" data-question><legend><span class="q-num">{{ $loop->iteration }}</span><bdi dir="auto">{{ $l['title'] }}</bdi></legend><div class="q-options">@foreach(['A','B','C','D'] as $key)<label class="placement-option"><input type="radio" name="answers[{{ $q['id'] }}]" value="{{ $key }}"><b class="q-key">{{ $key }}</b><span dir="auto">{{ $l[$key] }}</span></label>@endforeach</div></fieldset>@endforeach
 @elseif($test->skill==='writing')
 <section class="panel form-panel"><label>{{ __('learning.your_answer') }}<textarea name="text_answer" rows="14" maxlength="20000" dir="auto" data-writing></textarea></label><p class="form-help"><span data-words>0</span> {{ __('learning.words') }}</p></section>
 @else

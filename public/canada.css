@@ -131,3 +131,37 @@ html[dir=rtl] .qr-card{padding:14px 14px 14px 20px}
 .hero-slide-previews{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .hero-slide-previews img{width:120px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .studio-site .hero-slides .eyebrow{color:#ffd0cb}
+/* Question cards (placement test and practice) */
+.placement-question{border:1px solid #f0d9d6;border-radius:18px;padding:1.5rem 1.5rem 1.25rem;background:#fff;box-shadow:0 6px 22px rgba(126,15,9,.05)}
+.placement-question legend{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;width:100%;font-size:1.2rem;padding:0;margin-bottom:1rem;float:inline-start}
+.placement-question legend+*{clear:both}
+.placement-question legend bdi{flex:1;min-width:0;line-height:1.6}
+.q-num{display:inline-grid;place-items:center;min-width:2.2rem;height:2.2rem;border-radius:50%;background:var(--red,#d52b1e);color:#fff;font-size:1rem;font-weight:800}
+.q-points{font-size:.8rem;font-weight:700;color:#9b1c13;background:#fdecea;border-radius:999px;padding:.2rem .7rem}
+.q-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;clear:both}
+.placement-option{margin:0!important;padding:.85rem 1rem!important;border:1.5px solid #ecdcda!important;border-radius:14px!important;font-size:1.05rem;font-weight:600;transition:border-color .15s,background-color .15s}
+.placement-option:hover{border-color:#e8a59f!important;background:#fff8f7}
+.placement-option:has(input:checked){border-color:var(--red,#d52b1e)!important;background:#fdecea!important}
+.placement-option input{accent-color:var(--red,#d52b1e)!important}
+.q-key{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:8px;background:#f6eeed;color:#7e0f09;font-size:.85rem;flex-shrink:0}
+.placement-option:has(input:checked) .q-key{background:var(--red,#d52b1e);color:#fff}
+.placement-option span{flex:1}
+@media(max-width:640px){.q-options{grid-template-columns:1fr}.placement-question{padding:1.1rem}}
+[dir=rtl] .placement-option span{text-align:right}
+[dir=rtl] .placement-question legend bdi{text-align:right}
+/* Launch steps card */
+.launch-card{border-top:4px solid var(--red,#d52b1e)}
+.launch-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.launch-head h2{margin:0}
+.launch-count{background:#fdecea;color:#9b1c13;border-radius:999px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}
+.launch-count.is-done{background:#e5f5ee;color:#0f6b4f}
+.launch-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.launch-list li{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border:1px solid #f0e0de;border-radius:14px;background:#fff}
+.launch-list li>div{flex:1;min-width:0}
+.launch-list strong{display:block}
+.launch-list small{display:block;color:#66708a;line-height:1.7;margin-top:.15rem}
+.launch-mark{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#f6eeed;color:#7e0f09;font-weight:800;flex-shrink:0}
+.launch-list li.is-done{background:#f7fcfa;border-color:#d4eee3}
+.launch-list li.is-done .launch-mark{background:#16856b;color:#fff}
+.launch-list li.is-done strong{color:#0f6b4f}
+.launch-list .button{white-space:nowrap;padding-block:.5rem}

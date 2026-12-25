@@ -21,6 +21,12 @@ class User extends Authenticatable implements MustVerifyEmail
         return ['password' => 'hashed', 'email_verified_at' => 'datetime', 'active' => 'boolean', 'consented_at' => 'datetime'];
     }
 
+    /** Without a configured mail service no link can arrive, so confirmation is only required once email is enabled. */
+    public function hasVerifiedEmail(): bool
+    {
+        return ! config('academy.email_enabled') || ! is_null($this->email_verified_at);
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

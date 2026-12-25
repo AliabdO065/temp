@@ -212,7 +212,19 @@ class AcademyTest extends TestCase
         $u = $this->student();
         $u->email_verified_at = null;
         $u->save();
+        config(['academy.email_enabled' => true]);
         $this->actingAs($u)->get('/account/book')->assertRedirect('/account/verify');
+    }
+
+    public function test_email_confirmation_is_not_required_while_mail_is_disabled(): void
+    {
+        $u = $this->student();
+        $u->email_verified_at = null;
+        $u->save();
+        config(['academy.email_enabled' => false]);
+        $response = $this->actingAs($u)->get('/account/book');
+        $this->assertNotSame(url('/account/verify'), $response->headers->get('Location'));
+        $this->get('/account')->assertDontSee('/account/verify', false);
     }
 
     public function test_password_reset_token_is_hashed_single_use_and_localized(): void
@@ -497,5 +509,23 @@ class AcademyTest extends TestCase
     {
         $this->get('/')->assertOk()->assertDontSee('href="http://localhost/fr', false)->assertDontSee('href="http://localhost/ar', false);
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('/fr/')->assertDontSee('/ar/');
+    }
+
+    public function test_production_registration_waits_for_approved_policies_with_a_form_message(): void
+    {
+        DB::table('site_settings')->updateOrInsert(['key' => 'legal_approved'], ['value' => '0']);
+        app(\App\Services\Site::class)->refresh();
+        $this->app['env'] = 'production';
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class);
+
+        $this->from('/register')->post('/register', ['name' => 'Blocked', 'email' => 'blocked@example.test', 'password' => 'Testing2026x', 'password_confirmation' => 'Testing2026x', 'locale' => 'en', 'timezone' => 'UTC', 'consent' => '1'])
+            ->assertRedirect('/register')->assertSessionHasErrors('email');
+        $this->assertDatabaseMissing('users', ['email' => 'blocked@example.test']);
+    }
+
+    public function test_admin_dashboard_lists_the_launch_steps(): void
+    {
+        $admin = User::where('role', 'admin')->first() ?? tap($this->student(), fn ($u) => $u->forceFill(['role' => 'admin'])->save());
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('launch-card', false)->assertSee('/admin/learning/methods', false);
     }
 }
