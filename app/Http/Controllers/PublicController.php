@@ -102,6 +102,10 @@ class PublicController
             }
         }
 
+        if ((int) $site->get('public_stage', '4') >= 3) {
+            $paths = array_merge($paths, ['topics/writing', 'topics/speaking']);
+        }
+
         return response()->view('sitemap', compact('paths'))->header('Content-Type', 'application/xml');
     }
 }

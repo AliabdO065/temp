@@ -22,7 +22,7 @@ class PracticeController
         $test = DB::table('practice_tests')->where('id', $id)->where('active', true)->firstOrFail();
         abort_unless($this->practice->canTake($r->user(), $test), 403, __('learning.access_required'));
 
-        return redirect('/account/practice/attempts/'.$this->practice->start($r->user(), $test)->id);
+        return redirect('/account/practice/attempts/'.$this->practice->start($r->user(), $test, (string) $r->input('mode', 'exam'))->id);
     }
 
     public function show(Request $r, int $id)
@@ -49,6 +49,27 @@ class PracticeController
         abort_unless($test->audio_path && Storage::disk('local')->exists($test->audio_path), 404);
 
         return response()->file(Storage::disk('local')->path($test->audio_path), ['Content-Type' => $test->audio_mime ?: 'audio/mpeg', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    /** Picture or recording attached to one question: private, for students allowed to take its test. */
+    public function questionMedia(Request $r, int $id, string $type)
+    {
+        $question = DB::table('practice_questions')->where('id', $id)->firstOrFail();
+        $test = DB::table('practice_tests')->where('id', $question->test_id)->firstOrFail();
+        abort_unless((($test->active && $question->active) || $r->user()->isAdmin()) && $this->practice->canTake($r->user(), $test), 403);
+        $path = $type === 'image' ? $question->image_path : $question->audio_path;
+        abort_unless($path && Storage::disk('local')->exists($path), 404);
+        $mime = ($type === 'image' ? $question->image_mime : $question->audio_mime) ?: ($type === 'image' ? 'image/jpeg' : 'audio/mpeg');
+
+        return response()->file(Storage::disk('local')->path($path), ['Content-Type' => $mime, 'Cache-Control' => 'private, max-age=3600', 'X-Content-Type-Options' => 'nosniff']);
+    }
+
+    /** Public monthly writing/speaking subjects with the official task format. Model answers stay for students with access. */
+    public function topics(Request $r, string $skill = 'writing')
+    {
+        abort_unless(in_array($skill, ['writing', 'speaking'], true), 404);
+
+        return view('practice.topics', ['skill' => $skill, 'months' => $this->practice->topics($skill), 'practice' => $this->practice, 'learning' => $this->learning]);
     }
 
     /** A student's own speaking recording; administrators may listen to review it. */

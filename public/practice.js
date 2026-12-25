@@ -67,7 +67,27 @@
   }
   setTimeout(tick, 1000);
  };
- tick();
+ const training = form.dataset.mode === 'training';
+ if (!training) tick();
+
+ // Training: show at once whether the chosen answer is right, with the explanation.
+ const reveal = q => {
+  const chosen = q.querySelector('input:checked');
+  const box = q.querySelector('[data-feedback]');
+  if (!chosen || !box) return;
+  const right = chosen.value === q.dataset.correct;
+  q.querySelectorAll('.placement-option').forEach(l => {
+   const v = l.querySelector('input').value;
+   l.classList.toggle('is-right', v === q.dataset.correct);
+   l.classList.toggle('is-wrong', v === chosen.value && !right);
+  });
+  box.hidden = false;
+  box.querySelector('[data-right]').hidden = !right;
+  box.querySelector('[data-wrong]').hidden = right;
+ };
+ if (training) {
+  questions.forEach(q => { reveal(q); q.addEventListener('change', () => reveal(q)); });
+ }
 
  // Speaking: record in the browser and attach the result to the file input; upload stays as a fallback.
  const box = form.querySelector('[data-recorder]');

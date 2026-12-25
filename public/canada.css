@@ -165,3 +165,35 @@ html[dir=rtl] .qr-card{padding:14px 14px 14px 20px}
 .launch-list li.is-done .launch-mark{background:#16856b;color:#fff}
 .launch-list li.is-done strong{color:#0f6b4f}
 .launch-list .button{white-space:nowrap;padding-block:.5rem}
+/* Exam-format questions: document, picture, audio, training feedback */
+.q-document{background:#fffaf9;border:1px solid #f0e0de;border-radius:12px;padding:1rem 1.1rem;margin:0 0 1rem;line-height:1.9;clear:both}
+.q-image{display:block;max-width:100%;max-height:420px;height:auto;border-radius:12px;border:1px solid #f0e0de;margin:0 0 1rem;clear:both}
+.placement-question .practice-audio{display:block;width:100%;margin:0 0 1rem;clear:both}
+.placement-option.is-right{border-color:#16856b!important;background:#e5f5ee!important}
+.placement-option.is-right .q-key{background:#16856b;color:#fff}
+.placement-option.is-wrong{border-color:var(--red,#d52b1e)!important;background:#fdecea!important}
+.q-feedback{margin-top:.9rem;padding:.8rem 1rem;border-radius:12px;background:#fff8f7;border:1px dashed #ecdcda}
+.q-feedback p,.q-explanation{margin:.4rem 0 0;line-height:1.8;color:#3f4a60}
+.result-estimate{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;text-align:end}
+.result-estimate>strong{font-size:3rem;line-height:1}
+.result-estimate span{font-size:1rem}
+.result-estimate small{opacity:.8;max-width:260px}
+/* Public topics page */
+.topic-tabs{margin-top:1.25rem}
+.topic-tabs .button{display:inline-flex;align-items:center;gap:.4rem}
+.topic-method summary{cursor:pointer;list-style:none}
+.topic-method summary h2{display:inline;margin:0}
+.topic-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;margin:1rem 0;list-style:none;counter-reset:task}
+.topic-tasks li{border:1px solid #f0e0de;border-top:4px solid var(--red,#d52b1e);border-radius:14px;padding:1rem;background:#fff}
+.topic-tasks strong{display:block;margin-bottom:.35rem;color:#7e0f09}
+.topic-tasks span{line-height:1.8;color:#3f4a60}
+.topic-month{margin-top:2.5rem}
+.topic-month>h2{text-transform:capitalize;border-inline-start:4px solid var(--red,#d52b1e);padding-inline-start:.75rem}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1rem}
+.topic-card{padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.topic-card h3{margin:0}
+.topic-card .row-actions{margin-top:auto;align-items:center}
+.topic-card small{display:inline-flex;align-items:center;gap:.3rem;color:#66708a}
+.topic-model summary{cursor:pointer;font-weight:700;color:#9b1c13}
+@media(max-width:800px){.topic-tasks,.topic-grid{grid-template-columns:1fr}.result-estimate{align-items:flex-start;text-align:start}}
+.practice-test .row-actions{flex-wrap:nowrap;gap:.5rem}.practice-test .row-actions .button{white-space:nowrap}

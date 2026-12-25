@@ -158,4 +158,97 @@ class PracticeTest extends TestCase
         $this->artisan('academy:demo-content', ['--force' => true])->assertSuccessful();
         $this->assertSame(4, DB::table('practice_tests')->count());
     }
+
+    public function test_training_mode_checks_answers_at_once_and_exam_mode_hides_them(): void
+    {
+        $user = $this->user();
+        $test = $this->test('reading');
+        $this->actingAs($user)->post('/account/practice/'.$test->id, ['mode' => 'training'])->assertRedirect();
+        $training = DB::table('practice_attempts')->where('user_id', $user->id)->latest('id')->first();
+        $this->assertSame('training', $training->mode);
+        $this->get('/account/practice/attempts/'.$training->id)->assertOk()->assertSee('data-correct=', false)->assertSee('data-mode="training"', false)->assertDontSee('data-timer', false);
+
+        $this->post('/account/practice/'.$test->id, ['mode' => 'exam'])->assertRedirect();
+        $exam = DB::table('practice_attempts')->where('user_id', $user->id)->latest('id')->first();
+        $this->assertNotSame($training->id, $exam->id, 'modes keep separate attempts');
+        $this->assertSame('exam', $exam->mode);
+        $this->get('/account/practice/attempts/'.$exam->id)->assertOk()->assertDontSee('data-correct=', false)->assertSee('data-timer', false);
+
+        DB::table('practice_tests')->where('skill', 'writing')->update(['level_id' => null]);
+        $this->post('/account/practice/'.$this->test('writing')->id, ['mode' => 'training'])->assertRedirect();
+        $this->assertSame('exam', DB::table('practice_attempts')->where('user_id', $user->id)->latest('id')->value('mode'), 'writing has no training mode');
+    }
+
+    public function test_result_shows_an_estimated_score_and_explanations(): void
+    {
+        $this->assertSame(['score' => 100, 'level' => 'A1'], \App\Services\Practice::estimate(0));
+        $this->assertSame(['score' => 400, 'level' => 'B2'], \App\Services\Practice::estimate(50));
+        $this->assertSame(['score' => 699, 'level' => 'C2'], \App\Services\Practice::estimate(100));
+
+        $question = DB::table('practice_questions')->where('test_id', $this->test('reading')->id)->orderBy('sort_order')->first();
+        $tr = json_decode($question->translations, true);
+        $tr['en']['explanation'] = 'Deux ans is stated in the first sentence.';
+        DB::table('practice_questions')->where('id', $question->id)->update(['translations' => json_encode($tr)]);
+
+        $user = $this->user();
+        $id = $this->start($user, 'reading');
+        $this->post('/account/practice/attempts/'.$id, ['answers' => [$question->id => 'C']]);
+        $this->get('/account/practice/attempts/'.$id)->assertOk()->assertSee('/ 699')->assertSee('A2')->assertSee('Deux ans is stated in the first sentence.');
+    }
+
+    public function test_questions_carry_a_private_document_picture_and_audio(): void
+    {
+        $admin = $this->user(true);
+        $reading = $this->test('reading');
+        $q = array_fill_keys(['ar', 'en', 'fr', 'es'], ['title' => 'Que propose cette annonce ?', 'body' => 'À louer : studio meublé près du métro.', 'explanation' => 'Le mot « louer ».', 'A' => 'Une vente', 'B' => 'Une location', 'C' => 'Un emploi', 'D' => 'Un cours']);
+        $this->actingAs($admin)->post('/admin/learning/practice-questions', ['translations' => $q, 'test_id' => $reading->id, 'correct_answer' => 'B', 'points' => 3, 'sort_order' => 9, 'active' => 1, 'image' => UploadedFile::fake()->image('annonce.png', 400, 300), 'audio' => UploadedFile::fake()->create('q.mp3', 50, 'audio/mpeg')])->assertRedirect('/admin/learning/practice-questions');
+        $question = DB::table('practice_questions')->latest('id')->first();
+        Storage::disk('local')->assertExists([$question->image_path, $question->audio_path]);
+
+        $student = $this->user();
+        $id = $this->start($student, 'reading');
+        $this->get('/account/practice/attempts/'.$id)->assertOk()->assertSee('À louer : studio meublé près du métro.')->assertSee('/account/practice/questions/'.$question->id.'/image', false)->assertSee('/account/practice/questions/'.$question->id.'/audio', false);
+        $this->get('/account/practice/questions/'.$question->id.'/image')->assertOk();
+        $this->get('/account/practice/questions/'.$question->id.'/audio')->assertOk();
+
+        DB::table('practice_tests')->where('id', $reading->id)->update(['level_id' => 2]);
+        $this->actingAs($this->user())->get('/account/practice/questions/'.$question->id.'/image')->assertForbidden();
+
+        $old = $question->image_path;
+        $this->actingAs($admin)->put('/admin/learning/practice-questions/'.$question->id, ['translations' => $q, 'test_id' => $reading->id, 'correct_answer' => 'B', 'points' => 3, 'sort_order' => 9, 'active' => 1, 'remove_image' => 1])->assertRedirect();
+        Storage::disk('local')->assertMissing($old);
+        $this->assertNull(DB::table('practice_questions')->find($question->id)->image_path);
+        $this->delete('/admin/learning/practice/'.$reading->id)->assertRedirect();
+        Storage::disk('local')->assertMissing($question->audio_path);
+    }
+
+    public function test_listening_can_be_activated_with_audio_on_its_questions(): void
+    {
+        $admin = $this->user(true);
+        $listening = $this->test('listening');
+        $question = DB::table('practice_questions')->where('test_id', $listening->id)->first();
+        DB::table('practice_questions')->where('id', $question->id)->update(['audio_path' => 'practice-questions/x.mp3', 'audio_mime' => 'audio/mpeg']);
+        $t = json_decode($listening->translations, true);
+        $this->actingAs($admin)->put('/admin/learning/practice/'.$listening->id, ['translations' => $t, 'skill' => 'listening', 'duration_minutes' => 10, 'sort_order' => 1, 'active' => 1, 'topic_month' => '2026-11'])->assertRedirect('/admin/learning/practice');
+        $saved = DB::table('practice_tests')->find($listening->id);
+        $this->assertTrue((bool) $saved->active);
+        $this->assertStringStartsWith('2026-11-01', (string) $saved->topic_month);
+    }
+
+    public function test_public_topics_list_subjects_by_month_and_keep_model_answers_for_students(): void
+    {
+        $writing = $this->test('writing');
+        DB::table('practice_tests')->where('id', $writing->id)->update(['topic_month' => '2026-11-01']);
+        $this->get('/topics/writing')->assertOk()->assertSee('Written expression topics')->assertSee('Writing · message to a friend (sample)')->assertSee('November 2026')->assertSee('Task 3')->assertDontSee('Me voici enfin à Montréal')->assertSee('/register', false);
+        $this->get('/topics/speaking')->assertOk()->assertSee('Speaking · introduce yourself (sample)');
+        $this->get('/topics')->assertOk()->assertSee('Written expression topics');
+        $this->get('/topics/reading')->assertNotFound();
+
+        $this->actingAs($this->user())->get('/topics/writing')->assertOk()->assertSee('Me voici enfin à Montréal')->assertSee('/account/practice/'.$writing->id, false);
+        $this->get('/sitemap.xml')->assertSee('topics/writing');
+
+        DB::table('site_settings')->where('key', 'public_stage')->update(['value' => '2']);
+        app(\App\Services\Site::class)->refresh();
+        $this->get('/topics/writing')->assertNotFound();
+    }
 }

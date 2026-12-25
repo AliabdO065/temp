@@ -37,6 +37,7 @@ Route::group([], function () {
     Route::get('/login', [Auth::class, 'form'])->name('login');
     Route::post('/login', [Auth::class, 'login'])->middleware('throttle:academy-login');
     Route::middleware('stage:3')->group(function () {
+        Route::get('/topics/{skill?}', [PracticeController::class, 'topics'])->whereIn('skill', ['writing', 'speaking']);
         Route::get('/register', [Auth::class, 'form'])->defaults('mode', 'register');
         Route::post('/register', [Auth::class, 'register'])->middleware('throttle:academy-register');
         Route::get('/forgot-password', [Auth::class, 'form'])->defaults('mode', 'forgot');
@@ -116,6 +117,7 @@ Route::middleware(['auth', 'stage:3'])->prefix('account')->group(function () {
     Route::get('/practice', [PracticeController::class, 'index']);
     Route::post('/practice/{id}', [PracticeController::class, 'start'])->whereNumber('id')->middleware('throttle:academy-practice');
     Route::get('/practice/{id}/audio', [PracticeController::class, 'audio'])->whereNumber('id');
+    Route::get('/practice/questions/{id}/{type}', [PracticeController::class, 'questionMedia'])->whereNumber('id')->whereIn('type', ['image', 'audio']);
     Route::get('/practice/attempts/{id}', [PracticeController::class, 'show'])->whereNumber('id');
     Route::post('/practice/attempts/{id}', [PracticeController::class, 'submit'])->whereNumber('id')->middleware('throttle:academy-practice');
     Route::get('/practice/attempts/{id}/recording', [PracticeController::class, 'recording'])->whereNumber('id');

@@ -43,6 +43,9 @@ class LearningAdminController
             if ($kind === 'practice') {
                 $rules['translations.'.$locale.'.answer'] = 'nullable|string|max:30000';
             }
+            if ($kind === 'practice-questions') {
+                $rules['translations.'.$locale.'.explanation'] = 'nullable|string|max:5000';
+            }
             if (in_array($kind, ['questions', 'practice-questions'], true)) {
                 foreach (['A', 'B', 'C', 'D'] as $option) {
                     $rules['translations.'.$locale.'.'.$option] = 'required|string|max:500';
@@ -55,8 +58,8 @@ class LearningAdminController
             'plans' => ['price' => 'required|numeric|between:0.01,99999.99|regex:/^\d+(\.\d{1,2})?$/', 'currency' => 'required|in:USD,CAD,EUR,EGP', 'duration_days' => 'required|integer|between:1,730', 'level_ids' => 'required|array|min:1|max:6', 'level_ids.*' => 'required|integer|distinct|exists:learning_levels,id', 'active' => 'sometimes|boolean', 'approved' => 'sometimes|boolean'],
             'questions' => ['correct_answer' => 'required|in:A,B,C,D', 'points' => 'required|integer|between:1,100', 'skill' => 'required|in:grammar,reading,listening,writing,speaking', 'active' => 'sometimes|boolean'],
             'methods' => ['account_details' => 'nullable|string|max:3000', 'active' => 'sometimes|boolean'],
-            'practice' => ['skill' => 'required|in:reading,listening,writing,speaking', 'level_id' => 'nullable|integer|exists:learning_levels,id', 'duration_minutes' => 'required|integer|between:1,180', 'audio' => 'nullable|file|max:30720|mimetypes:audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/wav,audio/x-wav,audio/webm,video/mp4,video/webm', 'sort_order' => 'required|integer|between:0,9999', 'active' => 'sometimes|boolean'],
-            'practice-questions' => ['test_id' => 'required|integer|exists:practice_tests,id', 'correct_answer' => 'required|in:A,B,C,D', 'points' => 'required|integer|between:1,100', 'sort_order' => 'required|integer|between:0,9999', 'active' => 'sometimes|boolean'],
+            'practice' => ['skill' => 'required|in:reading,listening,writing,speaking', 'level_id' => 'nullable|integer|exists:learning_levels,id', 'duration_minutes' => 'required|integer|between:1,180', 'audio' => 'nullable|file|max:30720|mimetypes:audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/wav,audio/x-wav,audio/webm,video/mp4,video/webm', 'sort_order' => 'required|integer|between:0,9999', 'topic_month' => 'nullable|date_format:Y-m', 'active' => 'sometimes|boolean'],
+            'practice-questions' => ['test_id' => 'required|integer|exists:practice_tests,id', 'correct_answer' => 'required|in:A,B,C,D', 'points' => 'required|integer|between:1,100', 'sort_order' => 'required|integer|between:0,9999', 'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096', 'audio' => 'nullable|file|max:30720|mimetypes:audio/mpeg,audio/mp4,audio/x-m4a,audio/ogg,audio/wav,audio/x-wav,audio/webm,video/mp4,video/webm', 'remove_image' => 'sometimes|boolean', 'remove_audio' => 'sometimes|boolean', 'active' => 'sometimes|boolean'],
         };
         $data = $r->validate($rules);
         $data['translations'] = json_encode($data['translations'], JSON_UNESCAPED_UNICODE);
@@ -67,7 +70,11 @@ class LearningAdminController
         if ($kind !== 'levels') {
             $data['active'] = $r->boolean('active');
         }
-        if ($kind === 'practice' && $data['skill'] === 'listening' && $data['active'] && ! $r->hasFile('audio') && ! ($item->audio_path ?? null)) {
+        if ($kind === 'practice') {
+            $data['topic_month'] = ! empty($data['topic_month']) ? $data['topic_month'].'-01' : null;
+        }
+        $questionAudio = $id && DB::table('practice_questions')->where('test_id', $id)->whereNotNull('audio_path')->exists();
+        if ($kind === 'practice' && $data['skill'] === 'listening' && $data['active'] && ! $r->hasFile('audio') && ! ($item->audio_path ?? null) && ! $questionAudio) {
             return back()->withInput()->withErrors(['audio' => __('learning.audio_required')]);
         }
         if ($kind === 'methods' && $data['active'] && ! trim($data['account_details'] ?? '')) {
@@ -81,6 +88,25 @@ class LearningAdminController
         }
         $oldPath = $kind === 'practice' ? ($item->audio_path ?? null) : ($item->path ?? null);
         $newPath = null;
+        $questionFiles = ['new' => [], 'old' => []];
+        if ($kind === 'practice-questions') {
+            foreach (['image', 'audio'] as $type) {
+                $current = $item->{$type.'_path'} ?? null;
+                if ($r->hasFile($type)) {
+                    $stored = $r->file($type)->store('practice-questions', 'local');
+                    $questionFiles['new'][] = $stored;
+                    $data[$type.'_path'] = $stored;
+                    $data[$type.'_mime'] = $r->file($type)->getMimeType();
+                    if ($current) {
+                        $questionFiles['old'][] = $current;
+                    }
+                } elseif ($current && $r->boolean('remove_'.$type)) {
+                    $data[$type.'_path'] = $data[$type.'_mime'] = null;
+                    $questionFiles['old'][] = $current;
+                }
+                unset($data[$type], $data['remove_'.$type]);
+            }
+        }
         if ($kind === 'practice') {
             if ($r->hasFile('audio')) {
                 $newPath = $r->file('audio')->store('practice-audio', 'local');
@@ -121,8 +147,11 @@ class LearningAdminController
         } catch (\Throwable $e) {
             if ($newPath) {
                 Storage::disk('local')->delete($newPath);
-            } throw $e;
+            }
+            Storage::disk('local')->delete($questionFiles['new']);
+            throw $e;
         }
+        Storage::disk('local')->delete($questionFiles['old']);
         if ($oldPath && ($newPath || ($data['type'] ?? null) === 'text')) {
             Storage::disk('local')->delete($oldPath);
         }
@@ -134,12 +163,17 @@ class LearningAdminController
     {
         abort_unless(isset(self::TABLES[$kind]) && $kind !== 'levels', 404);
         $item = DB::table(self::TABLES[$kind])->where('id', $id)->firstOrFail();
+        $questionFiles = $kind === 'practice' ? DB::table('practice_questions')->where('test_id', $id)->get(['image_path', 'audio_path'])->flatMap(fn ($q) => [$q->image_path, $q->audio_path])->filter()->all() : [];
         DB::table(self::TABLES[$kind])->where('id', $id)->delete();
+        Storage::disk('local')->delete($questionFiles);
         if ($kind === 'lessons' && $item->path) {
             Storage::disk('local')->delete($item->path);
         }
         if ($kind === 'practice' && $item->audio_path) {
             Storage::disk('local')->delete($item->audio_path);
+        }
+        if ($kind === 'practice-questions') {
+            Storage::disk('local')->delete(array_filter([$item->image_path, $item->audio_path]));
         }
         $this->learning->audit('learning.'.$kind.'.deleted', (string) $id);
 
